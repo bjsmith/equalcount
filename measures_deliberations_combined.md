@@ -272,11 +272,15 @@ This merges the three notes. The priority column reflects the transfer-first fra
 | | Escalation scenarios, always shown as conditional ("if gaming spreads") | – | Headline | Exp 3 |
 | | Minor-party sincerity penalty (supporters who waste both ticks by voting for their own candidate) | Penalises MMP-BV | Appendix (BV section) | Exp 1 |
 | **Bloc fairness** | Bloc deficit: all votes / qualifying only / threshold part and system part | All-votes version favours MMP-BV | Secondary for the transfer pitch | Exp 1–3 |
-| | Minority-bloc majority, with centrists counted with their ally and as a third group | – | Secondary | Exp 2, 3 |
+| | ~~Minority-bloc majority, with centrists counted with their ally and as a third group~~ | – | **Dropped from the report (4 Dec 2026)**: still computed, see below | Exp 2, 3 |
 | | Partisan bias at 50% and responsiveness | Neutral; shows which way a tilt runs | Secondary | Exp 3 |
 | **Uncertainty** | Monte Carlo error bars; tails (95th/99th/worst) for every headline measure | – | Everywhere | Exp 2, 3 |
 
 **Retire:**
+- **minority-bloc majority (wrong-winner rate), from the report (decision of 4 December 2026).** It is still computed (`inversion_all`, `inversion_qual`, `inversion_nocentre`) and still appears in `runs/summary_measures.md`, but the report uses the bloc seat–vote gap for fairness between the blocs instead. Reasons:
+  - It is a threshold-crossing version of the bloc gap, so it says the same thing less steadily. At rates of 3–7% of elections, most differences between options are within the margin of error.
+  - It is dominated by votes wasted below the threshold, which no overhang rule touches. Pure PR with a 5% threshold produces about as many wrong winners as current MMP on the same ballots (Exp 3: 5.3% against 5.7%; Exp 2: 7.7% against 6.8%).
+  - Under MMP, Te Pāti Māori's overhang partly offsets the right's advantage from the left's wasted votes. The transfer removes that offset, so on this measure it moves wrong winners from the left to the right (Exp 3 at 121: 45 → 15 left, 242 → 282 right, out of 5,000) without lowering the total. That is a real result about the threshold, not about the transfer, and the bloc gap shows it more clearly.
 - the general voter-share yardstick (circular);
 - the rounded party seat deficit (overlaps with Gallagher);
 - "extra seats (a)" as a measure. It becomes comparator Option 3.

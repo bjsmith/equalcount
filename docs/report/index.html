@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Counting each vote once: the Overhang Transfer</title>
-<meta name="description" content="Draft for discussion, 27 November 2026. The 2026 figures use the official count, published on 27 November; split votes are still estimated from 2023 patterns, and will be updated when the Electoral Commission publishes i">
+<meta name="description" content="Draft for discussion, 29 November 2026. The 2026 figures use the official count; split votes are estimated from 2023 patterns until the Electoral Commission publishes its split-vote statistics (due by 18 December). The c">
 <meta property="og:title" content="Counting each vote once: the Overhang Transfer">
-<meta property="og:description" content="Draft for discussion, 27 November 2026. The 2026 figures use the official count, published on 27 November; split votes are still estimated from 2023 patterns, and will be updated when the Electoral Commission publishes i">
+<meta property="og:description" content="Draft for discussion, 29 November 2026. The 2026 figures use the official count; split votes are estimated from 2023 patterns until the Electoral Commission publishes its split-vote statistics (due by 18 December). The c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -106,102 +106,42 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <div class="layout">
 <aside class="toc"><div class="toc-inner">
   <details open><summary class="meta" style="cursor:pointer;margin-bottom:8px">Contents</summary>
-  <ul><li><a href="#summary">Summary</a></li><li><a href="#1-overhang-in-new-zealand">1. Overhang in New Zealand</a></li><li><a href="#2-the-principle-one-voter-one-share">2. The principle: one voter, one share</a></li><li><a href="#3-three-changes">3. Three changes</a></li><li><a href="#4-what-the-evidence-shows">4. What the evidence shows</a></li><li><a href="#5-costs-and-where-the-changes-do-worse">5. Costs, and where the changes do worse</a></li><li><a href="#6-the-debate">6. The debate</a></li><li><a href="#7-conclusion">7. Conclusion</a></li><li><a href="#appendix-a-method">Appendix A. Method</a></li><li><a href="#appendix-b-measures">Appendix B. Measures</a></li><li><a href="#appendix-c-glossary">Appendix C. Glossary</a></li><li><a href="#appendix-d-sources">Appendix D. Sources</a></li></ul></details>
+  <ul><li><a href="#summary">Summary</a></li><li><a href="#1-overhang-in-new-zealand">1. Overhang in New Zealand</a></li><li><a href="#2-the-principle-one-voter-one-share">2. The principle: one voter, one share</a></li><li><a href="#3-the-changes">3. The changes</a></li><li><a href="#4-what-the-evidence-shows">4. What the evidence shows</a></li><li><a href="#5-costs-and-the-cost-of-not-changing">5. Costs, and the cost of not changing</a></li><li><a href="#6-the-debate">6. The debate</a></li><li><a href="#7-conclusion">7. Conclusion</a></li><li><a href="#appendix-a-method">Appendix A. Method</a></li><li><a href="#appendix-b-measures">Appendix B. Measures</a></li><li><a href="#appendix-c-glossary">Appendix C. Glossary</a></li><li><a href="#appendix-d-sources">Appendix D. Sources</a></li></ul></details>
   <div class="group"><p>Report and appendices</p><ul><li><a href="../report/" aria-current="page">Full report</a></li><li><a href="../report/transfer-explainer.html">The proposal, explained</a></li><li><a href="../report/experiment-1.html">Experiment 1: stress test</a></li><li><a href="../report/experiment-2.html">Experiment 2: NZ elections 2005–2023</a></li><li><a href="../report/experiment-3.html">Experiment 3: futures from 2026</a></li><li><a href="../report/prior-art.html">Prior art</a></li></ul></div>
 </div></aside>
 <article>
-<p class="draft"><strong>Working draft.</strong> Last updated 27 November 2026. The analysis is still being refined and figures may change as simulations are rerun.</p>
+<p class="draft"><strong>Working draft.</strong> Last updated 4 December 2026. The analysis is still being refined and figures may change as simulations are rerun.</p>
 <h1 id="counting-each-vote-once-the-overhang-transfer">Counting each vote once: the Overhang Transfer</h1>
-<h3 id="what-one-change-to-how-votes-are-counted-would-do-about-overhang-in-new-zealand-tested-on-the-elections-since-2005-the-2026-result-and-160000-simulated-elections">What one change to how votes are counted would do about overhang in New Zealand, tested on the elections since 2005, the 2026 result, and 160,000 simulated elections</h3>
-<p><em>Draft for discussion, 27 November 2026. The 2026 figures use the official count, published on 27 November; split votes are still estimated from 2023 patterns, and will be updated when the Electoral Commission publishes its split-vote statistics (due by 18 December). The code behind every figure is on <a href="https://github.com/bjsmith/equalcount">GitHub</a>.</em></p>
+<h3 id="a-rule-change-that-would-stop-overhang-being-used-to-win-elections-in-new-zealand-tested-on-the-elections-since-2005-the-2026-result-and-160000-simulated-elections">A rule change that would stop overhang being used to win elections in New Zealand, tested on the elections since 2005, the 2026 result, and 160,000 simulated elections</h3>
+<p><em>Draft for discussion, 29 November 2026. The 2026 figures use the official count; split votes are estimated from 2023 patterns until the Electoral Commission publishes its split-vote statistics (due by 18 December). The code behind every figure is on <a href="https://github.com/bjsmith/equalcount">GitHub</a>.</em></p>
 <hr />
 <h2 id="summary">Summary</h2>
-<p><strong>The context.</strong> New Zealand has elected its Parliament by <a class="gloss" aria-expanded="false" href="#gloss-mmp">MMP</a> since 1996. Each voter has two ticks: a <strong>party vote</strong>, which sets each party's share of the 120 seats, and an <strong>electorate vote</strong> for a local MP. A party's electorate MPs come out of its share, and its list fills the rest. When a party wins more electorates than its share allows, it keeps the extra seats. That is an <a class="gloss" aria-expanded="false" href="#gloss-overhang">overhang</a>, and the House grows to fit it.</p>
-<p>Until 2026 overhangs were 0–2 seats. The 2026 election produced the largest yet, and Parliament grew to <strong>130 seats</strong>, ten above its base:</p>
-<ul>
-<li>National won 6 more electorates than its party vote entitled it to.</li>
-<li>Te Pāti Māori won 5 electorates on about 0.6% of the party vote, 4 more than its entitlement.</li>
-</ul>
-<p><strong>The problem.</strong> With two ticks but only one Parliament to make up, MMP works because each voter has an equal hand in that Parliament's party make-up. Usually the party vote carries that hand, and the electorate vote only decides who fills some of a party's seats. The 2026 overhangs came mostly from <a class="gloss" aria-expanded="false" href="#gloss-split">split ballots</a>: an electorate vote for one party's candidate and a party vote for another party. Those ballots shaped Parliament twice. They elected an MP whose seat no party votes cover, and their party votes still counted in full for another party. Nothing in the rules discourages this, and the simulations here show that if it spreads, Parliament can reach 180 seats or more.</p>
-<p><strong>Three changes, tested together and apart:</strong></p>
+<p><strong>The problem.</strong> Under <a class="gloss" aria-expanded="false" href="#gloss-mmp">MMP</a>, a party that wins more electorates than its party vote entitles it to keeps the extra seats, and Parliament grows to fit them. These <a class="gloss" aria-expanded="false" href="#gloss-overhang">overhang</a> seats come mostly from <a class="gloss" aria-expanded="false" href="#gloss-split">split ballots</a>: an electorate vote for one party's candidate and a party vote for another. Those ballots shape Parliament twice. Overhangs were 0–2 seats until 2026, when National and Te Pāti Māori together won ten, and Parliament grew to 130. Nothing in the rules stops a bloc from organising its voters to do this on purpose.</p>
+<p><strong>The proposal.</strong> The <strong>Overhang Transfer</strong>: when, and only when, a party overhangs, count just enough of the split ballots that elected its candidates as if their party vote had gone to the candidate's party, taking the same share from each. Every electorate MP keeps their seat, and the House doesn't need to grow. The plan tested here pairs it with 20 more list seats (141 in all) and, optionally, the <strong><a class="gloss" aria-expanded="false" href="#gloss-bv">Backup Vote</a></strong>, which uses the same mechanism to count votes for parties below the <a class="gloss" aria-expanded="false" href="#gloss-threshold">threshold</a>.</p>
+<p><strong>What the evidence shows.</strong></p>
 <ol>
-<li><strong>Twenty more list seats (141 in all).</strong> The simple fix, in the direction the 2023 Independent Electoral Review recommended when it called for more list seats as Parliament grows. It can be combined with a hard limit on the House.</li>
-<li><strong>The Overhang Transfer.</strong> When, and only when, a party wins more electorates than its party vote entitles it to, count just enough of the party votes on the ballots that elected its winning candidates for that party. Every electorate MP keeps their seat, and the House doesn't need to grow to fit them.</li>
-<li><strong>The Backup Vote.</strong> Built on the transfer's machinery: at every election, a party vote for a party below the <a class="gloss" aria-expanded="false" href="#gloss-threshold">threshold</a> counts for the voter's electorate candidate's party, if that party is in Parliament.</li>
+<li><strong>When both sides game about equally, the transfer makes little difference.</strong> That describes the historical elections, where overhangs were small, and 2026, where the two blocs' overhangs largely cancelled. It also describes the simulated futures in which both blocs keep splitting their votes. In all of these the transfer controls the size of the House, but it is not clearly fairer between the blocs. On the votes as cast it is slightly less proportional; in the simulated futures it becomes more proportional only as gaming fades (point 3).</li>
+<li><strong>When one side games more than the other, the transfer makes a large difference.</strong> As overhang becomes lopsided under current rules, the bloc that overhangs more wins more seats than its votes justify. With the transfer it doesn't: in the most lopsided elections it cuts the gap between the blocs' seat and vote shares by more than a third, and in the scenario where one bloc escalates its gaming, it holds that gap at its usual level while under current rules it grows by two-thirds.</li>
+<li><strong>Because gaming no longer pays, parties no longer need to do it.</strong> In the simulations, split-voting strategies fade once they stop paying, and in those simulations, with 20 more list seats the typical election needs no transfer at all within a decade. Parties can compete for votes on their policies instead of on how their supporters split their ballots.</li>
 </ol>
-<p><strong>What each change adds.</strong> The table comes from <a class="gloss" aria-expanded="false" href="#gloss-exp3">Experiment 3</a>, a behavioural simulation: 1,000 simulated futures of five elections each (2029–2041), starting from the 2026 result. Between elections, voters and parties change their strategies in response to the incentives each system creates; for example, a partner party that loses seats to the transfer campaigns for both ticks. <strong>Those responses are modelled rules, reasoned out by the author and varied in strength, not observed behaviour.</strong> Lower is better in every column.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-house">House above base</a>: median / max</th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-touched">Voters whose party vote counts differently</a></th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-mbm">Minority-bloc majority</a></th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-blocgap">Bloc seat–vote gap</a>, points</th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-gallagher">Standard Gallagher</a></th>
-<th><a class="gloss" aria-expanded="false" href="#gloss-adj">Adjusted Gallagher</a></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Current MMP (121)</td><td class="q4">11 / 34</td><td class="q0">0%</td><td class="q4">5.7%</td><td class="q4">1.70</td><td class="q4">4.82</td><td class="q4">1.37</td>
-</tr>
-<tr>
-<td>1. 20 more list seats (141)</td><td class="q2">6 / 32</td><td class="q0">0%</td><td class="q1">4.2%</td><td class="q3">1.33</td><td class="q3">3.84</td><td class="q3">0.92</td>
-</tr>
-<tr>
-<td>2. … + the transfer</td><td class="q0">0 / 9</td><td class="q2">0.9%</td><td class="q3">4.4%</td><td class="q1">1.22</td><td class="q0">3.35</td><td class="q1">0.26</td>
-</tr>
-<tr>
-<td>3. … + the Backup Vote</td><td class="q0">0 / 10</td><td class="q4">4.0%</td><td class="q0">3.7%</td><td class="q0">1.00</td><td class="q1">3.58</td><td class="q0">0.21</td>
-</tr>
-<tr>
-<td><em>The transfer without the extra seats (121)</em></td><td>1 / 17</td><td>3.9%</td><td>5.9%</td><td>1.82</td><td>4.67</td><td>0.65</td>
-</tr>
-<tr>
-<td><em>Benchmark: pure proportional representation, 3.5% threshold</em></td><td><em>0 / 0</em></td><td><em>0%</em></td><td><em>2.9%</em></td><td><em>0.70</em></td><td><em>1.61</em></td><td><em>0.24</em></td>
-</tr>
-</tbody>
-</table></div>
-<p class="shade-note">Shading ranks the rows in each column from best <span class="shade-key q0" style="background:rgba(30,150,90,.5)"></span> to worst <span class="shade-key" style="background:rgba(215,55,45,.5)"></span>; lower is better throughout. Rows in italics are for reference and are not ranked.</p>
-<p><strong>What the evidence shows:</strong></p>
-<ul>
-<li><strong>More list seats do real work on their own.</strong> They cut the risk of the bloc with fewer votes winning a majority from 5.7% to 4.2% of elections. But the House still grows (by a median of 6 seats, up to 32), and nothing stops engineered splitting: if it spreads, MMP at 141 reaches 198 seats.</li>
-<li><strong>The transfer adds control of the House and immunity to gaming.</strong> At 141 seats, the House stays within 9 seats of base, the split-list strategy gains nothing, and both proportionality indices improve. It does not lower wrong-winner risk further (4.2% → 4.4%, within the margin of error).</li>
-<li><strong>The Backup Vote is what lowers wrong-winner risk further</strong> (to 3.7%), at the cost of touching more voters (4.0%, at every election).</li>
-<li><strong>Both reforms need the extra list seats.</strong> Without them, the transfer controls the House but leaves wrong-winner risk and the bloc gap no better than MMP, because the overhang left over comes from <a class="gloss" aria-expanded="false" href="#gloss-plurality">plurality wins</a> with few split ballots behind them.</li>
-</ul>
-<p><strong>Conclusion.</strong> If voters and parties adapt to the incentives each system creates, 141 seats with a reform is clearly better than 141 seats alone. Between the two reforms the choice turns on one judgement: whether votes for parties below the threshold should count towards a bloc's fair share. If they should, the Backup Vote version is best; if not, the transfer version is best and touches far fewer voters. <strong>That voters adapt is an assumption, not a finding</strong>, and it matters: on <a class="gloss" aria-expanded="false" href="#gloss-fixed">fixed ballots</a> the reforms are slightly worse than MMP at 141 on the standard index (section 4).</p>
-<p><strong>What it costs.</strong> On the official 2026 result, the transfer would count part of the party vote of 12.6% of voters for another party, about 204,000 votes' worth, and ACT would lose 3 of its 13 seats. The cost falls in the simulations as voters stop splitting behind overhanging winners: at 141 seats the median share of voters affected is 0.9%. 2026 is also the one test where the transfer looks worst on proportionality, because the two blocs' overhangs happened to balance out. Relying on that balance is itself a cost of doing nothing (section 5). Section 5 also lists every measure on which the reforms do worse.</p>
-<p><strong>Still to come:</strong> 2026 figures recalculated from the official split-vote statistics (due by 18 December), and results for a narrower variant that transfers only pivotal ballots (section 7).</p>
+<p><strong>What it costs.</strong> Some split voters' party votes count partly for the party they elected locally. On the 2026 result that is part of the vote of 12.6% of voters, about 204,000 votes' worth, and ACT would lose 3 of its 13 seats. In a balanced election like 2026 that cost buys little; it is the price of insurance against the unbalanced one.</p>
+<p><strong>Conclusion.</strong> The case for the transfer is not that it makes typical elections more proportional. It is that it stops overhang being a way to win, so fairness between the blocs no longer depends on both sides gaming the rules equally. It works best with 20 more list seats. The Backup Vote adds a separate, measurable gain in fairness between the blocs by rescuing wasted votes, and is best weighed against lowering the threshold.</p>
+<p><strong>Still to come:</strong> 2026 figures recalculated from the official split-vote statistics, and a narrower variant that transfers only pivotal ballots.</p>
 <hr />
 <h2 id="1-overhang-in-new-zealand">1. Overhang in New Zealand</h2>
-<p><strong>Overhang was small until 2026.</strong> From 2005 to 2023 overhangs were 0–2 seats per election, almost all from Māori parties winning Māori electorates.</p>
-<p><strong>2023.</strong> Te Pāti Māori won 6 electorates on 3.08% of the party vote, which entitled it to 4 seats, and Parliament grew to 122. The left bloc won 44.1% of the counted party vote and 45.1% of the seats.</p>
-<p><strong>2026 (official count).</strong> Both blocs overhung:</p>
-<ul>
-<li>National won 40 electorates against an entitlement of 34.</li>
-<li>Te Pāti Māori won 5 against an entitlement of 1.</li>
-<li>Parliament grew to <strong>130</strong>.</li>
-</ul>
-<p>Because both blocs gained, the effects largely cancelled between them. The right won 48.9% of the party vote for parties in Parliament and 50.0% of the seats (65 of 130, one short of a majority). The case against the status quo in 2026 is not a tilt between the blocs. It is ten extra MPs, a balance that depended on both sides gaming the rules about equally, and an incentive that nothing limits (section 5).</p>
-<p><strong>Who can game the status quo.</strong> Three plays are open, in rising order of difficulty:</p>
+<p>New Zealand has elected its Parliament by MMP since 1996. A party vote sets each party's share of the 120 seats; an electorate vote elects a local MP from within some party's share, and list MPs fill the rest. When a party wins more electorates than its share allows, it keeps the extra seats and the House grows.</p>
+<p>From 2005 to 2023 overhangs were 0–2 seats, almost all from Māori parties winning Māori electorates. In 2026, on the official count, National won 40 electorates against an entitlement of 34, and Te Pāti Māori 5 against 1, so Parliament grew to 130. Because both blocs overhung, the effects largely cancelled: the right won 48.9% of the party vote for parties in Parliament and 50.0% of the seats, one short of a majority.</p>
+<p><strong>Who can game the status quo.</strong> The balance in 2026 is not something the rules guarantee. Three plays are open, and they are not equally available to both sides:</p>
 <ol>
-<li><strong>Te Pāti Māori's built-in advantage.</strong> It can win Māori electorates while its supporters give their party vote elsewhere. The message is simple, but the play is capped by the 7 Māori seats, at about 6 overhang seats.</li>
-<li><strong>The major-party <a class="gloss" aria-expanded="false" href="#gloss-splitlist">split-list</a> play.</strong> It is open to whichever of National or Labour wins many electorates: its supporters tick the party's candidates and party-vote a partner. The overhang scales with electorates won, so it needs a competitive major party with a reliable partner. On the 2026 map that is National's 40 electorates against Labour's 22, but Labour won 46 in 2020.</li>
-<li><strong>The left's combined play.</strong> It needs two instructions: on the Māori roll, tick Te Pāti Māori and party-vote Labour; on the general roll, tick Labour and party-vote Green. Mechanically this is no harder than the right's play, since each voter is on one roll and gets one instruction, and the two plays don't compete for the same seats. The difficulty is messaging: a national campaign with two different asks, one of which tells Labour supporters not to give Labour their party vote. In our judgement it is a messaging problem rather than a structural one, and the left's real limit is how many general electorates Labour wins.</li>
+<li><strong>Te Pāti Māori's built-in advantage.</strong> It can win Māori electorates while its supporters give their party vote elsewhere. The play is capped by the 7 Māori seats, at about 6 overhang seats.</li>
+<li><strong>The major-party <a class="gloss" aria-expanded="false" href="#gloss-splitlist">split-list</a> play.</strong> Whichever of National or Labour wins many electorates can ask its supporters to tick its candidates and party-vote a partner. The overhang grows with the electorates won: National's 40 on the 2026 map against Labour's 22, though Labour won 46 in 2020.</li>
+<li><strong>The left's combined play.</strong> On the Māori roll, tick Te Pāti Māori and party-vote Labour; on the general roll, tick Labour and party-vote Green. Each voter gets one instruction, so it is no harder mechanically than the right's play, but it is harder to message nationally. In our judgement the left's real limit is how many general electorates Labour wins.</li>
 </ol>
-<p>Once one bloc games the rules, the other has every reason to copy, so the realistic risk is escalation on both sides. The current rules reward whichever bloc dominates the electorates. The transfer applies the same rule to both.</p>
+<p>So the realistic risk is not a balanced arms race but an unbalanced one, in which whichever bloc dominates the electorates can manufacture more overhang than the other.</p>
 <hr />
 <h2 id="2-the-principle-one-voter-one-share">2. The principle: one voter, one share</h2>
-<p>MMP gives each voter two ticks, but there is only one Parliament to make up. What the system promises is that every voter has an equal hand in its party make-up: <strong>one share each</strong>.</p>
-<p>Usually the <strong>party vote</strong> carries that share. It sets each party's total number of seats. The party's electorate MPs are drawn from that total, and its list fills the rest. So for most voters the party vote decides the shape of Parliament, and the electorate vote decides who their local MP is within some party's share.</p>
-<p><strong>Overhang breaks this.</strong> An overhang seat isn't covered by any party votes, but someone's ballot elected that MP. Under current law, if those voters split their ballot, their party votes still count in full for another party. Their ballots have shaped the make-up of Parliament twice: once for the seat with no party votes behind it, and again for their party's list seats. Parliament grows to fit both, and every other voter's share is diluted.</p>
-<p>There are only two ways to keep such a voter at one share:</p>
-<ul>
-<li><strong>grow Parliament</strong>, so everyone else counts for a little less. This is current law.</li>
-<li><strong>count the voter once.</strong> The transfer does this, with one refinement: the voter's share isn't thrown away but filled by their other tick. Their electorate vote, which already elected an MP of that party, counts for that party.</li>
-</ul>
+<p>MMP gives each voter two ticks, but there is only one Parliament to make up, and every voter should have an equal hand in its party make-up: <strong>one share each</strong>. Usually the party vote carries that share; a party's electorate MPs are drawn from the seats its party vote earns.</p>
+<p><strong>Overhang breaks the equal share principle.</strong> An overhang seat isn't covered by any party votes, but someone's ballot elected that MP. If those voters split their ballot, their party votes still count in full for another party, so their ballots shape Parliament twice. There are two ways to keep such a voter at one share: grow Parliament, so everyone else counts for a little less (current law), or <strong>count the voter once</strong>, filling their share with the tick that already elected an MP.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -227,70 +167,27 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <td>One share: just enough of these ballots count for the MP's party to cover the seat</td>
 </tr>
 <tr>
-<td>Party vote for a party below the threshold; electorate vote elected an overhanging party's candidate</td>
+<td>Party vote below the threshold; electorate vote elected an overhanging party's candidate</td>
 <td><strong>No share</strong></td>
-<td>One share, for the MP's party, used before any other ballot</td>
-</tr>
-<tr>
-<td>Party vote below the threshold, electorate vote for anyone else</td>
-<td>No share</td>
-<td>No share (the Backup Vote changes this)</td>
+<td>One share, for the MP's party</td>
 </tr>
 </tbody>
 </table></div>
-<p>Nobody has a choice taken away; the question is only which of a voter's two choices fills their one share. A voter who wants to be sure their share goes to a particular party can give that party both ticks. A straight ballot is never counted differently.</p>
-<p><strong>Why this matters for governments.</strong> Governments in New Zealand are formed by groups of parties (<a class="gloss" aria-expanded="false" href="#gloss-bloc">blocs</a>), and strategic splitting happens inside those groups: an ACT voter ticks the National candidate; a Labour voter ticks the Te Pāti Māori candidate. When the transfer counts some of those ballots for the electorate MP's party, votes move from one partner to another, and the group's total barely changes. Under current law, the group that overhangs gets seats on top of its share.</p>
+<p>Nobody has a choice taken away, and a straight ballot is never counted differently. Because strategic splitting happens inside <a class="gloss" aria-expanded="false" href="#gloss-bloc">blocs</a> (an ACT voter ticks the National candidate; a Labour voter ticks the Te Pāti Māori candidate), counting those ballots for the electorate MP's party mostly moves votes between partners. What it removes is the bloc's seats on top of its share.</p>
 <hr />
-<h2 id="3-three-changes">3. Three changes</h2>
-<h3 id="31-more-list-seats-with-or-without-a-hard-limit">3.1 More list seats, with or without a hard limit</h3>
-<p>The simplest change is a larger list tier. Overhang happens when a party wins more electorates than its share of the House, so more list seats mean a party needs a smaller share to cover its electorates. With 71 electorates and 50 list seats, a party winning 40 electorates needs about 33% of the qualifying vote to cover them; with 70 list seats it needs about 28%. Twenty more list seats (141 in all) is the size tested here.</p>
-<p>The idea isn't new. The 1986 Royal Commission thought the ideal House would have about 140 seats, though it recommended 120. The 2023 Independent Electoral Review recommended fixing the ratio of electorate to list seats at 60:40 and letting Parliament grow with the population, so that there are always enough list seats to keep Parliament proportional (Recommendation R10). The Electoral Commission had suggested the same ratio in 2012. 141 seats goes further than the Review's ratio: 71 electorates with 70 list seats is close to 50:50.</p>
-<p>More list seats reduce overhang but don't remove it, and they do nothing about engineered splitting: a bloc that gains from overhang at 121 seats still gains at 141. A <strong>hard limit</strong> at 141 would stop the House growing. It applies the 2023 Review's rule at the larger size: any overhang is absorbed within the 141 seats by taking list seats from other parties.</p>
-<p>Reducing the number of electorates is another way to change the ratio. It was not tested.</p>
+<h2 id="3-the-changes">3. The changes</h2>
+<h3 id="31-more-list-seats">3.1 More list seats</h3>
+<p>More list seats mean a party needs a smaller share of the vote to cover its electorates: with 71 electorates and 50 list seats, a party winning 40 electorates needs about 33% of the qualifying vote; with 70 list seats, about 28%. The 1986 Royal Commission thought the ideal House would have about 140 seats, and the 2023 Independent Electoral Review recommended Parliament grow with the population (Recommendation R10) and fixing an uneven number of seats. 141 seats gets to a 50-50 ratio between list and electorate seats and is roughly proportional to the growth in square root population since Parliament's size was set to 120 in 1996. More list seats reduce overhang but, on their own, just leave engineered splitting as profitable as before.</p>
 <h3 id="32-the-overhang-transfer">3.2 The Overhang Transfer</h3>
 <p>The count is unchanged unless a party overhangs. When one does:</p>
 <ol>
-<li><strong>Apply the threshold</strong> on raw party votes, before anything is moved, so no transfer can push a party in or out of Parliament.</li>
-<li><strong>Check for an overhang.</strong> Allocate seats by Sainte-Laguë. If no party has won more electorates than its entitlement, the result stands. Once voters adapt, most counts end here.</li>
-<li><strong>Use wasted votes first.</strong> On ballots where the electorate vote went to a <em>winning</em> candidate of the overhanging party and the party vote went to a party below the threshold, count the party vote for the overhanging party, only as many as needed.</li>
-<li><strong>Then transfer the same fraction of other split ballots.</strong> On ballots where the electorate vote went to one of its winning candidates and the party vote went to another qualifying party, count the same fraction <em>f</em> of every such party vote for the overhanging party, with <em>f</em> just high enough to cover the overhang. Nothing is chosen at random, so a recount gives the same answer, and each party loses votes in proportion to how many of its voters split this way.</li>
-<li><strong>Leftover overhang is treated exactly as now.</strong> If even <em>f</em> = 1 isn't enough, the party keeps its extra electorates and the House grows by the remainder. (Absorbing the remainder within a fixed House instead was also tested. At 121 seats it makes wrong-winner outcomes <em>more</em> likely than MMP once voters adapt, 7.8% against 5.7%, so it is not the version shown.)</li>
-<li><strong>Allocate seats</strong> on the adjusted votes. The overhanging party's entitlement now matches its electorates, and every other party's seats are proportional to its counted votes.</li>
+<li><strong>Apply the threshold</strong> on raw party votes, so no transfer can push a party in or out of Parliament.</li>
+<li><strong>Use wasted votes first.</strong> On ballots behind the overhanging party's <em>winning</em> candidates whose party vote went to a party below the threshold, count the party vote for the overhanging party, only as many as needed.</li>
+<li><strong>Then transfer the same fraction of other split ballots</strong> behind its winners, just enough to cover the overhang. Nothing is random, so a recount gives the same answer.</li>
+<li><strong>Leftover overhang is treated as now.</strong> If every such ballot isn't enough, the House grows by the remainder.</li>
+<li><strong>Allocate seats</strong> on the adjusted votes.</li>
 </ol>
-<p><strong>Example: 2023.</strong> Te Pāti Māori's two-seat overhang was covered by 35,038 votes: all 3,010 wasted party votes on ballots for its winning candidates, then 84% of every other split party vote behind them (<em>f</em> = 0.842). The fraction is high because the overhang was concentrated in six electorates: in Waiariki, 59% of Labour party voters ticked Rawiri Waititi.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>2023</th>
-<th>Current law (House grows)</th>
-<th>With the transfer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Size of Parliament</td>
-<td>122</td>
-<td>120</td>
-</tr>
-<tr>
-<td>Te Pāti Māori seats (all 6 electorates kept)</td>
-<td>6</td>
-<td>6</td>
-</tr>
-<tr>
-<td>Labour / Green seats</td>
-<td>34 / 15</td>
-<td>33 / 14</td>
-</tr>
-<tr>
-<td>Left bloc's share of seats (its share of counted party votes: 44.1%)</td>
-<td>45.1%</td>
-<td><strong>44.2%</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>Te Pāti Māori keeps every electorate MP. The cost of its overhang falls on the parties whose voters created it.</p>
-<p><strong>Example: 2026 (official count, split votes estimated).</strong></p>
+<p><strong>2026 (official count, split votes estimated).</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -330,300 +227,229 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li><strong>National's overhang (6 seats)</strong> is covered by moving 45% of the party votes on split ballots behind its 40 winners. About 75,000 of those are ACT votes, 31,000 NZ First, 11,000 Opportunity, 9,900 Labour and 4,800 Green.</li>
-<li><strong>Te Pāti Māori's overhang can't be fully covered.</strong> Even moving every split ballot behind its winners leaves one seat over, so the House grows to 121. The ballots moved include about 66,000 Labour and Green party votes cast in the Māori electorates.</li>
-<li><strong>The right's seat share</strong> moves from 50.0% to 49.6%, closer to its 48.9% share of the party vote for parties in Parliament.</li>
-</ul>
-<p><strong>Properties:</strong></p>
-<ul>
-<li><strong>Targeted.</strong> Nothing changes in an election without overhang: 2017 and 2020 would have been counted exactly as they were.</li>
-<li><strong>Every electorate MP keeps their seat</strong>, including every Māori-electorate MP.</li>
-<li><strong>No blocs need to be defined.</strong> The rule works on parties; the effect on blocs follows because splitting mostly happens within them.</li>
-<li><strong>Cross-bloc splitters are counted the same way.</strong> A Labour voter who ticks a popular local National MP whose seat is an overhang is treated like an ACT voter who does.</li>
-<li><strong>Decoys gain nothing.</strong> The transfer follows each voter's own ballot, not a declared link between a candidate and a list. That is the flaw that let decoy lists defeat Italy's <em>scorporo</em> (section 6.2).</li>
-</ul>
+<p>National's 6-seat overhang is covered by moving 45% of the party votes on split ballots behind its winners, mostly ACT and NZ First votes. Te Pāti Māori's can't be fully covered, so the House is 121. In 2023, the transfer would have covered Te Pāti Māori's two-seat overhang with 35,038 votes, keeping Parliament at 120 and the left bloc at 44.2% of the seats on 44.1% of the counted vote.</p>
+<p>Every electorate MP keeps their seat. The rule works on parties and needs no blocs defined. And decoy parties gain nothing, because the transfer follows each voter's own ballot rather than a declared link between a candidate and a list (section 6.2).</p>
 <h3 id="33-the-backup-vote">3.3 The Backup Vote</h3>
-<p>The transfer already uses wasted votes, but only when an overhang needs them. Its first step counts sub-threshold party votes on ballots behind an overhanging party's winners, and only as many as the overhang requires.</p>
-<p>The Backup Vote uses the same mechanism <strong>at every election, for every sub-threshold voter</strong>: a party vote for a party below the threshold is counted for the party of the voter's electorate candidate, if that party is in Parliament, whether or not the candidate won. In effect the electorate vote becomes a contingent second preference, close to the "spare vote" the 2023 Review discussed, with no change to the ballot paper. Any overhang that remains is then handled by the transfer as above.</p>
-<p>It answers a different problem (wasted votes, not overhang), so it belongs as much to the threshold debate as to this one. It is included because it makes Parliament more proportional between the blocs, which is what decides who governs: it gives the lowest bloc seat–vote gap and wrong-winner rate of any option tested, on fixed and adapting ballots alike. It does not improve the standard Gallagher index, which it makes slightly worse than the transfer alone (section 4), because it counts some party votes for a party other than the one ticked.</p>
+<p>The transfer uses wasted votes only when an overhang needs them. The Backup Vote uses the same mechanism <strong>at every election</strong>: a party vote for a party below the threshold counts for the party of the voter's electorate candidate, if that party is in Parliament. In effect the electorate vote becomes a contingent second preference, close to the "spare vote" the 2023 Review discussed, with no change to the ballot paper. It answers a different problem, wasted votes rather than overhang, and it is the obvious alternative to lowering the threshold.</p>
 <hr />
 <h2 id="4-what-the-evidence-shows">4. What the evidence shows</h2>
 <h3 id="41-how-it-was-tested">4.1 How it was tested</h3>
-<p>Every rule was applied to the same ballots, held as a table of party vote × electorate candidate for each electorate, so each rule can see which ballots elected which MP. There were four tests (details in Appendix A):</p>
+<p>Every rule was applied to the same ballots, held as a table of party vote × electorate candidate for each electorate. Four tests (details in Appendix A):</p>
 <ul>
-<li><strong>Real elections.</strong> The 2005–2023 elections recounted from the Electoral Commission's split-vote tables, and 2026 with split votes estimated.</li>
-<li><strong>Experiment 1, a stress test.</strong> 5,000 synthetic elections far more fragmented and split than New Zealand's, to find where each rule breaks.</li>
-<li><strong>Experiment 2, typical New Zealand elections.</strong> 5,000 synthetic elections calibrated to 2005–2023.</li>
-<li><strong>Experiment 3, adapting futures.</strong> 1,000 futures of five elections from the 2026 result, in which voters and parties respond to each system's incentives. Two further scenarios let the split-list strategy spread under current rules.</li>
+<li><strong>Real elections:</strong> 2005–2023 recounted, and 2026 with split votes estimated.</li>
+<li><strong>Experiment 1:</strong> 5,000 deliberately extreme elections, a stress test.</li>
+<li><strong>Experiment 2:</strong> 5,000 elections calibrated to New Zealand's 2005–2023 results.</li>
+<li><strong>Experiment 3:</strong> 1,000 futures of five elections from 2026, in which voters and parties respond to each system's incentives. Those responses are modelled, not observed. Two further scenarios let the split-list strategy spread under current rules.</li>
 </ul>
-<p>The real elections and Experiments 1 and 2 use <strong>fixed ballots</strong>: voters behave the same whatever the rules. Only Experiment 3 lets them adapt.</p>
-<p><strong>The key assumption.</strong> Every rule here changes incentives, and voters and parties respond to incentives. A party that loses seats to the transfer has reason to ask its supporters for both ticks; a strategy that stops paying is abandoned. Experiment 3 models those responses, and its results are the main evidence. But the responses are judgements about behaviour, written as rules and varied in strength, not observations. Where results differ between fixed and adapting ballots, both are shown.</p>
-<p>The same six measures are used throughout (defined in Appendix B): House above base, voters whose party vote counts differently, minority-bloc majority, the bloc seat–vote gap, and two versions of the Gallagher index. The <strong>standard</strong> index compares seats with all party votes as cast: it makes no allowance for the threshold or for the reforms' aim. The <strong>adjusted</strong> index makes both allowances, counting each voter once and counting sub-threshold voters for their electorate candidate's party. One leans towards current MMP and the other towards the reforms, so they are always shown together.</p>
-<h3 id="42-step-by-step">4.2 Step by step</h3>
-<p><strong>Experiment 3, voters and parties adapt</strong> (1,000 futures × 5 elections, 2029–2041; minority-bloc majority with its 95% margin):</p>
+<p>The first three use <a class="gloss" aria-expanded="false" href="#gloss-fixed">fixed ballots</a>: voters behave the same whatever the rules. Five measures are used throughout (Appendix B), including raw and adjusted versions of the <a class="gloss" aria-expanded="false" href="#gloss-gallagher">Gallagher index</a>:
+    - The <strong>raw</strong> index compares seats with every party vote as cast.
+    - The <strong><a class="gloss" aria-expanded="false" href="#gloss-adj">adjusted</a></strong> index is adapted to the design of both MMP and the transfer, so that it measures each system against what it sets out to do. Like MMP's allocation of seats, it leaves out votes for parties below the threshold. Like the transfer, it counts each voter once: a split voter whose electorate vote elected an MP can count through that vote instead of their party vote. (A sub-threshold voter whose electorate vote elected an MP is counted for that MP's party, as under the Backup Vote.)</p>
+<p>Fairness between the blocs is measured by the <a class="gloss" aria-expanded="false" href="#gloss-blocgap">bloc seat–vote gap</a>: how far each governing bloc's share of seats is from its share of the party vote.</p>
+<h3 id="42-when-both-sides-game-about-equally">4.2 When both sides game about equally</h3>
+<p><strong>Real elections.</strong> From 2005 to 2023, every overhang would have been fully covered and Parliament would have stayed at 120. The raw index was slightly worse with the transfer in 3 of 5 overhang years (Appendix A). In 2026, with both blocs overhanging, the transfer narrows the gap between the blocs (1.07 → 0.66 points), but moving about 204,000 votes' worth makes the raw index clearly worse (3.39 → 4.87).</p>
+<p><strong>Simulated futures.</strong> In Experiment 3's baseline, both blocs keep splitting their votes and their overhangs partly cancel. Averaged over all those elections:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Option</th>
-<th>House above base: median / max</th>
-<th>Voters counted differently</th>
-<th>Minority-bloc majority</th>
+<th><a class="gloss" aria-expanded="false" href="#gloss-house">House above base</a>: median / max</th>
+<th><a class="gloss" aria-expanded="false" href="#gloss-touched">Voters counted differently</a></th>
 <th>Bloc seat–vote gap, points</th>
-<th>Standard Gallagher</th>
+<th>Raw Gallagher</th>
 <th>Adjusted Gallagher</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Current MMP (121)</td><td class="q4">11 / 34</td><td class="q0">0%</td><td class="q4">5.7% ±0.7</td><td class="q4">1.70</td><td class="q4">4.82</td><td class="q4">1.37</td>
+<td>Current MMP (121 seats)</td><td class="q4">11 / 34</td><td class="q0">0%</td><td class="q3">1.70</td><td class="q3">4.82</td><td class="q4">1.37</td>
 </tr>
 <tr>
-<td>1. 20 more list seats (141)</td><td class="q2">6 / 32</td><td class="q0">0%</td><td class="q1">4.2% ±0.6</td><td class="q3">1.33</td><td class="q3">3.84</td><td class="q3">0.92</td>
+<td><strong>The plan: 20 more list seats (141)</strong></td><td></td><td></td><td></td><td></td><td></td>
 </tr>
 <tr>
-<td>2. … + the transfer</td><td class="q0">0 / 9</td><td class="q2">0.9%</td><td class="q3">4.4% ±0.6</td><td class="q1">1.22</td><td class="q0">3.35</td><td class="q1">0.26</td>
+<td>MMP at 141</td><td class="q3">6 / 32</td><td class="q0">0%</td><td class="q2">1.33</td><td class="q2">3.84</td><td class="q3">0.92</td>
 </tr>
 <tr>
-<td>3. … + the Backup Vote</td><td class="q0">0 / 10</td><td class="q4">4.0%</td><td class="q0">3.7% ±0.5</td><td class="q0">1.00</td><td class="q1">3.58</td><td class="q0">0.21</td>
+<td>+ the transfer</td><td class="q0">0 / 9</td><td class="q1">0.9%</td><td class="q1">1.22</td><td class="q0">3.35</td><td class="q1">0.26</td>
 </tr>
 <tr>
-<td><em>The transfer at 121</em></td><td>1 / 17</td><td>3.9%</td><td>5.9% ±0.7</td><td>1.82</td><td>4.67</td><td>0.65</td>
+<td>+ the transfer and Backup Vote</td><td class="q0">0 / 10</td><td class="q3">4.0%</td><td class="q0">1.00</td><td class="q1">3.58</td><td class="q0">0.21</td>
 </tr>
 <tr>
-<td><em>Benchmark: pure PR, 3.5%</em></td><td><em>0 / 0</em></td><td><em>0%</em></td><td><em>2.9% ±0.4</em></td><td><em>0.70</em></td><td><em>1.61</em></td><td><em>0.24</em></td>
+<td><strong>Without the extra seats (121)</strong></td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>Current MMP + the transfer</td><td class="q1">1 / 17</td><td class="q2">3.9%</td><td class="q4">1.82</td><td class="q2">4.67</td><td class="q2">0.65</td>
+</tr>
+<tr>
+<td>Current MMP + the transfer and Backup Vote</td><td class="q2">2 / 18</td><td class="q4">5.8%</td><td class="q2">1.63</td><td class="q4">5.01</td><td class="q2">0.85</td>
+</tr>
+<tr>
+<td><em>Benchmark: pure PR, 3.5% threshold</em></td><td><em>0 / 0</em></td><td><em>0%</em></td><td><em>0.70</em></td><td><em>1.61</em></td><td><em>0.24</em></td>
 </tr>
 </tbody>
 </table></div>
 <p class="shade-note">Shading ranks the rows in each column from best <span class="shade-key q0" style="background:rgba(30,150,90,.5)"></span> to worst <span class="shade-key" style="background:rgba(215,55,45,.5)"></span>; lower is better throughout. Rows in italics are for reference and are not ranked.</p>
-<p><strong>Experiment 2, fixed ballots</strong> (5,000 elections calibrated to 2005–2023; voters behave the same under every system):</p>
+<ul>
+<li><strong>The extra list seats do most of the work on the bloc gap</strong> (1.70 → 1.33 points). Adding the transfer narrows it only slightly further (1.22).</li>
+<li><strong>The transfer controls the House</strong>: within 9 seats of base at 141, against up to 32 above under MMP.</li>
+<li><strong>The Backup Vote is fairer between the blocs</strong> (1.00 points), because it rescues votes that the threshold would waste. That gain doesn't depend on overhang, and it shows on fixed ballots too.</li>
+<li><strong>Without the extra seats, the transfer leaves the bloc gap slightly wider than MMP's</strong> (1.82 against 1.70). That isn't the transfer adding unfairness. In these futures the votes wasted below the threshold fall more on the left, which on its own over-represents the right: pure PR with a 5% threshold does the same on these ballots. Under MMP, Te Pāti Māori's overhang happens to offset that; the transfer removes the offset, along with the rest of the overhang. At 121 seats some <a class="gloss" aria-expanded="false" href="#gloss-plurality">plurality</a> overhang also remains, mostly National's.</li>
+</ul>
+<p>On fixed ballots (Experiment 2) the averages tell the same story: modest gains between the blocs, and a raw index slightly worse than MMP at 141 (3.41 → 3.50), because some votes are counted for a party other than the one ticked.</p>
+<h3 id="43-when-one-side-games-more-than-the-other">4.3 When one side games more than the other</h3>
+<p>Averages hide the case the transfer is built for. To see it without picking examples, every one of Experiment 2's 5,000 elections was grouped by how <a class="gloss" aria-expanded="false" href="#gloss-lopsided">lopsided</a> its overhang would be under current rules: how many more overhang seats one bloc wins than the other. The groups are defined from the votes, before any rule is applied, and every group is shown.</p>
+<p><strong>Bloc seat–vote gap, points, by how lopsided the overhang is</strong> (Experiment 2, fixed ballots; same elections in every row):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Option</th>
-<th>House above base: median / max</th>
-<th>Voters counted differently</th>
-<th>Minority-bloc majority</th>
-<th>Bloc seat–vote gap, points</th>
-<th>Standard Gallagher</th>
-<th>Adjusted Gallagher</th>
+<th>Net overhang under current rules</th>
+<th>0–1 seats</th>
+<th>2–3</th>
+<th>4–5</th>
+<th>6 or more</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Current MMP (121)</td><td class="q4">2 / 18</td><td class="q0">0%</td><td class="q4">6.8% ±0.7</td><td class="q4">1.70</td><td class="q4">3.70</td><td class="q4">0.79</td>
+<td>Share of elections</td>
+<td>46%</td>
+<td>17%</td>
+<td>25%</td>
+<td>11%</td>
 </tr>
 <tr>
-<td>1. 20 more list seats (141)</td><td class="q2">1 / 10</td><td class="q0">0%</td><td class="q3">6.5% ±0.7</td><td class="q3">1.54</td><td class="q0">3.41</td><td class="q1">0.56</td>
+<td>Current MMP (121)</td>
+<td>1.38</td>
+<td>1.50</td>
+<td>2.07</td>
+<td>2.41</td>
 </tr>
 <tr>
-<td>2. … + the transfer</td><td class="q0">0 / 4</td><td class="q2">0.7%</td><td class="q1">5.8% ±0.6</td><td class="q1">1.29</td><td class="q2">3.50</td><td class="q0">0.55</td>
+<td>MMP at 141</td>
+<td>1.39</td>
+<td>1.44</td>
+<td>1.78</td>
+<td>1.84</td>
 </tr>
 <tr>
-<td>3. … + the Backup Vote</td><td class="q0">0 / 4</td><td class="q4">5.3%</td><td class="q0">3.5% ±0.5</td><td class="q0">0.74</td><td class="q4">3.70</td><td class="q3">0.58</td>
+<td>+ the transfer</td>
+<td>1.36</td>
+<td>1.25</td>
+<td>1.27</td>
+<td><strong>1.17</strong></td>
 </tr>
 <tr>
-<td><em>The transfer at 121</em></td><td>1 / 6</td><td>0.9%</td><td>5.9% ±0.7</td><td>1.41</td><td>3.88</td><td>0.78</td>
+<td>+ the transfer and Backup Vote</td>
+<td>0.69</td>
+<td>0.69</td>
+<td>0.79</td>
+<td>0.81</td>
 </tr>
 <tr>
-<td><em>Benchmark: pure PR, 3.5%</em></td><td><em>0 / 0</em></td><td><em>0%</em></td><td><em>6.0% ±0.7</em></td><td><em>1.22</em></td><td><em>3.79</em></td><td><em>0.28</em></td>
+<td>Current MMP + the transfer (121)</td>
+<td>1.34</td>
+<td>1.39</td>
+<td>1.44</td>
+<td>1.53</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>When overhang is balanced, the transfer does nothing</strong>, which is correct: there is nothing to fix.</li>
+<li><strong>As overhang becomes lopsided, current rules get less fair and the transfer doesn't.</strong> Under MMP the bloc gap rises from 1.38 to 2.41 points; with the transfer it stays flat. In the most lopsided elections the transfer cuts the gap by more than a third at either size (1.84 → 1.17 at 141 seats; 2.41 → 1.53 at 121).</li>
+<li><strong>The Backup Vote is lower everywhere</strong>, reflecting its separate effect on wasted votes.</li>
+</ul>
+<p><strong>If one bloc escalates.</strong> In Experiment 3's escalation scenario, the split-list strategy spreads under current rules because it pays, and it spreads unevenly, favouring the bloc that holds more electorates. Under the reforms the strategy gains nothing, so their results don't change.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Experiment 3, if gaming escalates</th>
+<th>House above base: max</th>
+<th>Bloc seat–vote gap: median</th>
+<th>Bloc seat–vote gap: worst 10% of elections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current MMP (121)</td><td class="q4">60</td><td class="q4">2.80 (1.70 without escalation)</td><td class="q4">8.03</td>
+</tr>
+<tr>
+<td>MMP at 141</td><td class="q3">57</td><td class="q3">2.04 (1.33)</td><td class="q3">6.77</td>
+</tr>
+<tr>
+<td>+ the transfer</td><td class="q0">9</td><td class="q1">1.22 (unchanged)</td><td class="q1">4.12</td>
+</tr>
+<tr>
+<td>+ the transfer and Backup Vote</td><td class="q1">10</td><td class="q0">1.00 (unchanged)</td><td class="q0">3.40</td>
 </tr>
 </tbody>
 </table></div>
 <p class="shade-note">Shading ranks the rows in each column from best <span class="shade-key q0" style="background:rgba(30,150,90,.5)"></span> to worst <span class="shade-key" style="background:rgba(215,55,45,.5)"></span>; lower is better throughout. Rows in italics are for reference and are not ranked.</p>
-<p><strong>How to read the steps:</strong></p>
-<ul>
-<li><strong>Step 1, more list seats,</strong> improves every measure in the adapting futures, and is the step that deals with overhang from plurality wins. On fixed ballots it barely moves wrong-winner risk.</li>
-<li><strong>Step 2, the transfer,</strong> holds the House near base and, when voters adapt, cuts both Gallagher indices. On fixed ballots it is slightly worse on the standard index (3.41 → 3.50) and level on the adjusted one. Its wrong-winner rate is level with step 1 when voters adapt and slightly better on fixed ballots.</li>
-<li><strong>Step 3, the Backup Vote,</strong> gives the lowest wrong-winner rate and bloc gap in both tests, but touches 4–5% of voters at every election and slightly worsens the standard index.</li>
-<li><strong>The transfer at 121</strong> shows why the list seats matter: without them, the overhang left over comes from plurality wins, and wrong-winner risk and the bloc gap are no better than MMP's.</li>
-<li><strong>In Experiment 2 the pure-PR benchmark is not a floor:</strong> at a 3.5% threshold it still produces a minority-bloc majority in 6.0% of elections, because sub-threshold votes still elect no one.</li>
-</ul>
-<h3 id="43-does-the-conclusion-depend-on-the-measure">4.3 Does the conclusion depend on the measure?</h3>
-<p>Four versions of the Gallagher index were computed for every election (defined in Appendix B). Two lean in known directions:</p>
+<p><strong>The worst cases, across every test.</strong> The average bloc gap in the worst 10% of elections, a measure that needs no grouping at all:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Test</th>
-<th>Option at 141</th>
-<th>Standard</th>
-<th>Qualifying parties</th>
-<th>One-share</th>
-<th>Adjusted (one-share + rescued voters)</th>
-<th>Sainte-Laguë index</th>
-<th>Minority-bloc majority: all votes / qualifying votes</th>
+<th>At 141 seats</th>
+<th>MMP</th>
+<th>+ the transfer</th>
+<th>+ the transfer and Backup Vote</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Exp 3 (adapt)</td>
-<td>MMP</td>
-<td>3.84</td>
-<td>3.23</td>
-<td>0.88</td>
-<td>0.92</td>
-<td>26.2</td>
-<td>4.2% / 4.1%</td>
+<td>Typical New Zealand elections (Exp 2)</td>
+<td>5.03</td>
+<td>4.77</td>
+<td>2.68</td>
 </tr>
 <tr>
-<td>Exp 3 (adapt)</td>
-<td>+ transfer</td>
-<td>3.35</td>
-<td>0.80</td>
-<td>0.18</td>
-<td>0.26</td>
-<td>6.3</td>
-<td>4.4% / 1.7%</td>
+<td>Extreme elections (Exp 1)</td>
+<td>10.46</td>
+<td>8.82</td>
+<td>4.92</td>
 </tr>
 <tr>
-<td>Exp 3 (adapt)</td>
-<td>+ Backup Vote</td>
-<td>3.58</td>
-<td>1.52</td>
-<td>0.18</td>
-<td>0.21</td>
-<td>6.5</td>
-<td>3.7% / 2.3%</td>
+<td>Simulated futures, both sides gaming (Exp 3)</td>
+<td>4.71</td>
+<td>4.12</td>
+<td>3.40</td>
 </tr>
 <tr>
-<td>Exp 2 (fixed)</td>
-<td>MMP</td>
-<td>3.41</td>
-<td>0.87</td>
-<td>0.27</td>
-<td>0.56</td>
-<td>9.4</td>
-<td>6.5% / 2.5%</td>
-</tr>
-<tr>
-<td>Exp 2 (fixed)</td>
-<td>+ transfer</td>
-<td>3.50</td>
-<td>0.93</td>
-<td>0.26</td>
-<td>0.55</td>
-<td>9.5</td>
-<td>5.8% / 1.1%</td>
-</tr>
-<tr>
-<td>Exp 2 (fixed)</td>
-<td>+ Backup Vote</td>
-<td>3.70</td>
-<td>1.70</td>
-<td>0.55</td>
-<td>0.58</td>
-<td>9.6</td>
-<td>3.5% / 3.2%</td>
+<td>Simulated futures, one side escalating (Exp 3)</td>
+<td>6.77</td>
+<td>4.12</td>
+<td>3.40</td>
 </tr>
 </tbody>
 </table></div>
+<p>The transfer's protection is modest in typical elections and large where gaming is extreme or one-sided.</p>
+<p><strong>The counterweight.</strong> At the party level the worst cases go the other way. In the elections where the transfer does the most work, it moves the most votes, so the worst 10% of raw Gallagher scores are higher with it: slightly on typical elections (6.04 → 6.07 at 141) and sharply in the stress test (11.25 → 15.33). The transfer protects fairness between the blocs, which decides governments, at the cost of a larger departure from the ticks as cast when it is working hardest.</p>
+<h3 id="44-removing-the-need-to-game">4.4 Removing the need to game</h3>
+<p>Once splitting behind an overhanging winner no longer pays, the incentive to organise it goes. In the simulated futures, partner parties that lose seats to the transfer campaign for both ticks, and split-voting strategies fade:</p>
 <ul>
-<li><strong>When voters adapt, every proportionality measure favours the reforms over MMP at 141.</strong></li>
-<li><strong>On fixed ballots, it depends on the measure.</strong> The indices built on votes as cast slightly favour MMP; the one-share indices are level, except that the Backup Vote does worse on plain one-share. The transfer is better than MMP on wrong winners on both yardsticks. The Backup Vote is much better on the headline yardstick but slightly worse than MMP on qualifying votes.</li>
-<li><strong>Between the two reforms, the bloc yardstick decides.</strong> Counting votes for parties below the threshold in each bloc's total (the headline yardstick) favours the Backup Vote, because it counts exactly those votes. Counting only qualifying votes favours the transfer, in both tests.</li>
+<li><strong>Transfers become rare.</strong> At 121 seats, the share of elections needing any transfer falls from 99% in 2029 to 64% by 2041, and the share of voters affected from 8.3% to 3.1%. With 20 more list seats the typical election needs no transfer at all from 2035.</li>
+<li><strong>Proportionality follows.</strong> In the first simulated election the transfer is less proportional than MMP on the raw index, because it moves many votes. As transfers fade, it becomes more proportional: at 141 seats, 3.48 against 3.37 in 2029, and 3.37 against 4.07 in 2041, by which point splitting has become entrenched under MMP.</li>
+<li><strong>One play survives in part.</strong> Where leftover overhang still grows the House, Te Pāti Māori's play keeps some of its value, because its uncovered seats still add to its bloc. It is worth far less than under current rules.</li>
 </ul>
+<p>This is the part of the case that rests most on the behaviour model, whose responses were reasoned out by the author rather than observed. But it is the obvious response: people stop doing what no longer pays. The result is an electoral contest in which parties win seats by winning votes, not by coordinating how their supporters split their ballots.</p>
 <hr />
-<h2 id="5-costs-and-where-the-changes-do-worse">5. Costs, and where the changes do worse</h2>
-<p><strong>Some voters' party votes count for another party.</strong> Two figures describe it, and both should be given together: the share of voters any part of whose party vote is moved (the cautious headline figure), and the votes' worth actually moved.</p>
+<h2 id="5-costs-and-the-cost-of-not-changing">5. Costs, and the cost of not changing</h2>
+<p><strong>Some voters' party votes count for another party.</strong> On the 2026 result, 12.6% of voters would have part of their party vote counted for another party, about 204,000 votes' worth (about 7% of the party vote). In the simulated futures at 141 seats the median is 0.9% of voters with the transfer and 4.0% with the Backup Vote.</p>
+<p><strong>Partner parties lose seats.</strong> In 2026 ACT would fall from 13 to 10, NZ First from 12 to 10, and Labour and the Greens by 2 each. These are the parties that campaign for split votes, and several are in government, so they hold a veto over any change.</p>
+<p><strong>The first elections are a shock.</strong> Before voters adapt, almost every election involves a transfer, and at 121 seats some party loses two or more seats in 82% of first elections. With the transfer at 141 seats, the most seats any party loses in a single election is a median of 1 and a maximum of 11.</p>
+<p><strong>Splitters who aren't gaming pay too.</strong> The same fraction is moved from every split ballot behind an overhanging winner, including personal votes for popular MPs. In 2026 that includes about 9,900 Labour and 4,800 Green votes counted for National, and about 66,000 Labour and Green votes in the Māori electorates counted for Te Pāti Māori. A variant that moves only pivotal ballots, in seats where the split votes exceeded the winning margin, is being tested.</p>
+<p><strong>A rare paradox.</strong> In about 10 in 10,000 small changes to the vote, a party gains party votes and loses a seat (<a class="gloss" aria-expanded="false" href="#gloss-paradox">monotonicity paradox</a>). Current MMP has none.</p>
+<p><strong>The cost of not changing.</strong> In 2026 Parliament was roughly proportional only because both blocs overhung by similar amounts. That is proportionality by accident:</p>
 <ul>
-<li>On the official 2026 result: 12.6% of voters, about 204,000 votes' worth (about 7% of the party vote).</li>
-<li>In the adapting futures at 141 seats: a median of 0.9% of voters for the transfer and 4.0% for the Backup Vote. At 121 seats the transfer's median is 3.9%.</li>
+<li><strong>It is brittle.</strong> It holds only while both sides game the rules about equally, and section 1 shows they can't: the major-party play grows with the electorates a party wins, and Te Pāti Māori's is capped.</li>
+<li><strong>It asks voters to vote for the rules.</strong> To keep their side level, supporters are asked to tick a candidate or party they wouldn't otherwise choose, just so their bloc isn't outdone.</li>
 </ul>
-<p><strong>Partner parties lose seats.</strong> In 2026 ACT would fall from 13 to 10, NZ First from 12 to 10, and Labour and the Greens by 2 each. These are the parties that campaign openly for split votes, and several are in government, so they hold a veto over any change.</p>
-<p><strong>Losses can be concentrated.</strong> The most seats any party loses against its entitlement on raw votes, in the adapting futures:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Most seats a party loses: median / max</th>
-<th>Worst-hit party's vote moved: median / 1 election in 10</th>
-<th>Elections where some party loses 2+ seats</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The transfer at 121</td><td class="q2">2 / 12</td><td class="q4">7.6% / 22.1%</td><td class="q3">54%</td>
-</tr>
-<tr>
-<td>The transfer at 141</td><td class="q0">1 / 11</td><td class="q0">1.0% / 11.8%</td><td class="q0">32%</td>
-</tr>
-<tr>
-<td>… + the Backup Vote</td><td class="q0">1 / 11</td><td class="q2">2.7% / 13.8%</td><td class="q1">41%</td>
-</tr>
-<tr>
-<td>MMP at 141 with a hard limit</td><td class="q4">3 / 10</td><td>–</td><td class="q4">91%</td>
-</tr>
-</tbody>
-</table></div>
-<p class="shade-note">Shading ranks the rows in each column from best <span class="shade-key q0" style="background:rgba(30,150,90,.5)"></span> to worst <span class="shade-key" style="background:rgba(215,55,45,.5)"></span>; lower is better throughout. Rows in italics are for reference and are not ranked.</p>
-<p><strong>The first election is a shock.</strong> Before voters adapt, almost every election involves a transfer: at 121 seats, 8.3% of voters are affected in the first simulated election and some party loses two or more seats in 82% of them. This falls to 3.1% and 38% by 2041. With 20 more list seats it falls faster, and by 2035 the median election has no transfer at all. The fall is the modelled adaptation, and it is also the political price of the transition.</p>
-<p><strong>Splitters who are not gaming pay too.</strong> The same fraction is moved from every split ballot behind an overhanging winner: safe seats as well as marginal ones, personal votes as well as tactical ones. A variant that moves only <em>pivotal</em> ballots (in seats where the split votes exceeded the winning margin) would answer this more directly. It is being tested.</p>
-<p><strong>The Māori electorates.</strong> In 2026 about 66,000 Labour and Green party votes cast in Māori electorates would be counted for Te Pāti Māori. Every Māori-electorate MP keeps their seat, and the votes are counted for the party those voters elected locally.</p>
-<p><strong>If splitting becomes extreme and voters don't respond</strong> (Experiment 1, the stress test), the transfer still controls the House (median 1 seat above base, against 13) and reduces wrong winners (9.5% → 7.5%), but a median 13% of voters are affected, and in half of elections the worst-hit party loses a quarter or more of its party vote to transfers.</p>
-<p><strong>Where the transfer does worse.</strong> Each row is a measure on which the transfer (with leftover growing the House) does worse than the same system without it, on the same elections:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Where</th>
-<th>Measure</th>
-<th>Without → with the transfer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Every test</td>
-<td>Voters whose party vote counts differently</td>
-<td>0 → 0.6–13.1%</td>
-</tr>
-<tr>
-<td>2005–2023</td>
-<td>Standard Gallagher</td>
-<td>slightly worse in 3 of 5 overhang years</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>Standard Gallagher</td>
-<td>3.39 → 4.87</td>
-</tr>
-<tr>
-<td>2026</td>
-<td>Adjusted Gallagher (approximate)</td>
-<td>0.64 → 0.71</td>
-</tr>
-<tr>
-<td>Typical NZ, fixed ballots (Exp 2)</td>
-<td>Standard Gallagher</td>
-<td>3.70 → 3.88 at 121; 3.41 → 3.50 at 141</td>
-</tr>
-<tr>
-<td>Extreme, fixed ballots (Exp 1)</td>
-<td>Standard Gallagher</td>
-<td>8.45 → 10.73 at 121; 7.24 → 8.14 at 141</td>
-</tr>
-<tr>
-<td>Adapting futures (Exp 3), at 121 only</td>
-<td>Bloc seat–vote gap</td>
-<td>1.70 → 1.82 (mean difference +0.08 ±0.05)</td>
-</tr>
-<tr>
-<td>Small vote changes (paradox test)</td>
-<td>A party gains party votes and loses a seat</td>
-<td>0 → about 10 in 10,000 changes (7 at 141)</td>
-</tr>
-</tbody>
-</table></div>
-<p>The <a class="gloss" aria-expanded="false" href="#gloss-paradox">monotonicity paradox</a> is rare and confined to elections where leftover overhang grows the House. Absorbing the leftover instead almost removes it (0.4 in 10,000), but at 121 seats that raises wrong-winner risk.</p>
-<p><strong>Why 2026 looks bad for the transfer.</strong> On the official 2026 result the transfer is clearly worse on the standard index (3.39 → 4.87) and slightly worse on the adjusted one (0.64 → 0.71). That is because the overhangs on the left and the right largely cancelled out: National's 6 seats against Te Pāti Māori's 4. Each bloc's double count offset the other's, so Parliament as a whole stayed roughly in line with the party vote. The transfer removes both overhangs, and moving about 204,000 votes' worth to do it shows up as a gap against the ticks as cast. Even so, it narrows the gap between the blocs (1.07 → 0.66 points).</p>
-<p><strong>The real costs of not changing.</strong> A Parliament that is proportional only because both sides overhang by similar amounts is proportional by accident, and that cuts against the spirit of MMP:</p>
-<ul>
-<li><strong>It is brittle.</strong> The balance holds only while the two sides game the rules about equally. Section 1 shows they can't: Te Pāti Māori's play is capped at about 6 seats, while the major-party split-list play grows with the electorates a party wins. When one side finds it can engineer more overhang than the other, the balance breaks. In the escalation scenario, minority-bloc majorities rise from 5.7% to 9.6% of elections.</li>
-<li><strong>It makes voters cast votes they wouldn't otherwise cast.</strong> To keep their side level, supporters are asked to split their ballots strategically: to tick a candidate or party they wouldn't otherwise choose, just so their bloc isn't outdone. A system in which each side must match the other's gaming asks voters to vote for the rules rather than for what they want.</li>
-</ul>
-<p><strong>The defence.</strong> The transfer moves a voter's party vote only when that voter's own electorate vote has elected an MP their party vote does not pay for. Without it, that voter shapes Parliament twice, and everyone else pays through a larger House, or through an arms race that keeps the two sides level only for as long as neither gets ahead.</p>
+<p>The transfer moves a voter's party vote only when that voter's own electorate vote has elected an MP their party vote doesn't pay for. Without it, everyone else pays: through a larger House, or through an arms race that stays level only while neither side gets ahead.</p>
 <hr />
 <h2 id="6-the-debate">6. The debate</h2>
-<h3 id="61-alternatives-why-not-the-other-proposals">6.1 Alternatives: why not the other proposals?</h3>
-<p>The debate after the 2026 election has produced plenty of proposals. <a href="https://thespinoff.co.nz/politics/19-11-2026/ten-ways-to-fix-mmp-explained">The Spinoff listed ten</a>, and 46 experts have called for a select committee inquiry. None of them reassigns votes. Each is a different answer to one question: <strong>when a party wins an electorate seat that its party vote doesn't cover, who pays for it?</strong></p>
+<h3 id="61-alternatives">6.1 Alternatives</h3>
+<p>The debate after the 2026 election has produced plenty of proposals: <a href="https://thespinoff.co.nz/politics/19-11-2026/ten-ways-to-fix-mmp-explained">The Spinoff listed ten</a>, and 46 experts have called for a select committee inquiry. None reassigns votes. Each is a different answer to one question: <strong>when a party wins an electorate seat its party vote doesn't cover, who pays for it?</strong></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -634,14 +460,14 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </thead>
 <tbody>
 <tr>
-<td>Current law ("tune the system, don't scapegoat it")</td>
+<td>Current law</td>
 <td>Every other voter, through a bigger House</td>
 <td>130 seats</td>
 </tr>
 <tr>
 <td>More list seats (Spinoff Option 2)</td>
 <td>The same, less often</td>
-<td>Tested as step 1 (sections 3.1 and 4)</td>
+<td>Tested here (section 4)</td>
 </tr>
 <tr>
 <td>Absorb within a fixed House (Option 1; the 2012 and 2023 reviews)</td>
@@ -660,7 +486,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </tr>
 <tr>
 <td>One combined vote (Option 5)</td>
-<td>Every voter, who loses the split ballot at every election</td>
+<td>Every voter, who loses the split ballot</td>
 <td>A different ballot paper</td>
 </tr>
 <tr>
@@ -670,159 +496,47 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </tr>
 <tr>
 <td><strong>The Overhang Transfer</strong></td>
-<td><strong>The voters whose ballots elected the uncovered MPs.</strong> Part of their party vote counts for the party they elected locally</td>
-<td>121 seats; every electorate MP seated; about 204,000 votes' worth moved (section 5)</td>
+<td><strong>The voters whose ballots elected the uncovered MPs</strong></td>
+<td>121 seats; every electorate MP seated; about 204,000 votes' worth moved</td>
 </tr>
 </tbody>
 </table></div>
-<p>These alternatives weren't run through the simulations. The evidence in section 4 compares the transfer only with current MMP, with 20 more list seats, and with a hard limit at 141. The figures below are seat arithmetic on the 2026 official count, with split votes estimated where they matter.</p>
-<p><strong>Keep growing the House</strong> (current law). This is the strongest rival, because it is already the law and moves no votes. The best case for it is 2026 itself: the two blocs' overhangs largely cancelled, and the right won 50.0% of the seats on 48.9% of the vote. Against it:</p>
-<ul>
-<li><strong>It costs ten extra MPs now and sets no limit later.</strong> In the adapting futures, if the split-list play spreads (section 4), MMP's House reaches 60 seats above base, and 57 above base even at 141 seats. The bloc with fewer votes wins a majority in 9.6% of elections.</li>
-<li><strong>It rewards whichever bloc dominates the electorates.</strong> In those futures, 457 of the 469 minority-bloc majorities under MMP went to the bloc holding more electorates (on today's map, the right). Not all of that tilt comes from gaming: under the transfer, 271 of 286 still go the same way, because plurality wins and wasted votes also favour that bloc. But gaming makes it much worse. The tilt would reverse in a year like 2020, when Labour won 46 electorates. Either way the rule hands an advantage to whoever is already winning.</li>
-<li><strong>Nothing in the rules discourages any of this.</strong> Section 1 sets out who can game the status quo and how.</li>
-</ul>
-<p><strong>Absorb the overhang within a fixed House</strong> (Option 1, recommended by both the 2012 and 2023 reviews). It keeps the House at 120 and unseats no one, but it moves the cost to the parties that didn't create the overhang.</p>
-<ul>
-<li><strong>In 2026 it would turn a near-even result into a tilt.</strong> Labour would lose 4 seats, and the Greens, ACT and NZ First 2 each. The right would end up with 61 of 120 seats (50.8%) on 48.9% of the vote. This is the Spinoff's main objection.</li>
-<li><strong>It doesn't remove the payoff from splitting.</strong> The bloc that creates the overhang keeps it, and everyone shares the cost.</li>
-<li><strong>At 141 seats it is affordable only with the transfer</strong>, because the transfer leaves little overhang to absorb:</li>
-</ul>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Experiment 3, at 141 seats</th>
-<th>House above base: median / max</th>
-<th>Voters counted differently</th>
-<th>Minority-bloc majority</th>
-<th>Bloc seat–vote gap, points</th>
-<th>Standard Gallagher</th>
-<th>Adjusted Gallagher</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MMP, House grows</td><td class="q4">6 / 32</td><td class="q0">0%</td><td class="q1">4.2% ±0.6</td><td class="q3">1.33</td><td class="q3">3.84</td><td class="q3">0.92</td>
-</tr>
-<tr>
-<td>MMP, hard limit</td><td class="q0">0 / 0</td><td class="q0">0%</td><td class="q4">6.1% ±0.7</td><td class="q4">1.65</td><td class="q4">4.34</td><td class="q4">1.15</td>
-</tr>
-<tr>
-<td>Transfer, House grows</td><td class="q0">0 / 9</td><td class="q1">0.9%</td><td class="q2">4.4% ±0.6</td><td class="q2">1.22</td><td class="q0">3.35</td><td class="q1">0.26</td>
-</tr>
-<tr>
-<td>Transfer, hard limit</td><td class="q0">0 / 0</td><td class="q2">1.7%</td><td class="q3">4.6% ±0.6</td><td class="q1">1.19</td><td class="q1">3.40</td><td class="q1">0.26</td>
-</tr>
-<tr>
-<td>Backup Vote, House grows</td><td class="q0">0 / 10</td><td class="q3">4.0%</td><td class="q0">3.7% ±0.5</td><td class="q0">1.00</td><td class="q2">3.58</td><td class="q0">0.21</td>
-</tr>
-<tr>
-<td>Backup Vote, hard limit</td><td class="q0">0 / 0</td><td class="q4">4.4%</td><td class="q1">4.2% ±0.6</td><td class="q0">1.00</td><td class="q2">3.64</td><td class="q1">0.26</td>
-</tr>
-</tbody>
-</table></div>
-<p class="shade-note">Shading ranks the rows in each column from best <span class="shade-key q0" style="background:rgba(30,150,90,.5)"></span> to worst <span class="shade-key" style="background:rgba(215,55,45,.5)"></span>; lower is better throughout. Rows in italics are for reference and are not ranked.</p>
-<p>Without the transfer, a hard limit puts wrong-winner risk back at MMP-at-121 levels, and some party loses two or more list seats in 91% of elections. If gaming escalates it is the worst option tested: minority-bloc majorities reach 11.2% of elections, and 41% of futures have at least one. (The limited House without a transfer is run on the ballots of the uncapped MMP141 futures, so its voters aren't modelled as adapting to the limit.)</p>
-<p><strong>More list seats or fewer electorates</strong> (Option 2). This is step 1 of the evidence. Twenty more list seats do real work on their own (section 4), and the evidence favours the transfer <em>with</em> them, not instead of them. They reduce overhang but don't remove it, and they leave engineered splitting as profitable as before. Fewer electorates would work the same way, at the cost of larger electorates and new boundaries. It wasn't tested.</p>
-<p><strong>Compensation seats</strong> (Option 3; Germany 2013–2021). Give the other parties extra list seats until the result is proportional again. It moves no votes and unseats no one, but in New Zealand the arithmetic rules it out:</p>
-<ul>
-<li><strong>About 142 seats in 2026 if only National's overhang is compensated</strong> (the Spinoff's figure). Te Pāti Māori's 4 extra seats would then sit uncompensated on top, so its play would keep paying.</li>
-<li><strong>About 700 seats to compensate Te Pāti Māori too</strong>, because it holds 5 electorates on 0.6% of the party vote.</li>
-<li><strong>Germany abandoned the rule</strong> after the Bundestag grew from a standard 598 seats to 736.</li>
-</ul>
-<p><strong>Party vote overrides electorate wins</strong> (Option 4; Germany's 2023 rule). An overhanging party's electorate winners with the lowest vote shares aren't seated. This is the cleanest fix on paper: the House is fixed, no votes move, and it is exactly proportional. Germany's Constitutional Court upheld the principle in 2024. On 2026 its bloc result is the same as the transfer's. The difference is who pays:</p>
-<ul>
-<li><strong>It would unseat 10 electorate MPs in 2026</strong>: National's 6 with the lowest shares, and 4 of Te Pāti Māori's 5.</li>
-<li><strong>Two of the Te Pāti Māori MPs unseated won outright majorities</strong>: Debbie Ngarewa-Packer in Te Tai Hauāuru (54.5%) and Oriini Kaipara in Tāmaki Makaurau (52.5%). The other two are Rawiri Waititi in Waiariki (44.5%) and Aperahama Edwards in Te Tai Tokerau (30.2%). Only Hauraki-Waikato (67.9%) would keep its MP.</li>
-<li><strong>Removing majority-elected MPs from Māori electorates would be widely criticised as anti-Māori</strong>, with some justification. We regard that as politically decisive.</li>
-<li><strong>The open letter's softer version</strong>, letting each party keep up to two overhang seats, would still unseat Waititi and Edwards, and four National MPs.</li>
-<li><strong>A version that exempts the Māori electorates</strong> would remove National's overhang and keep Te Pāti Māori's. The right would see that as rigged, and it would be hard to argue otherwise.</li>
-<li><strong>The transfer seats every electorate MP and applies one rule to both blocs.</strong></li>
-</ul>
-<p><strong>One combined vote</strong> (Option 5). One tick elects the local MP and counts as the party vote. That ends split ballots, and with them almost all overhang, but:</p>
-<ul>
-<li><strong>It takes away a choice many voters use</strong>, at every election, including the many splits that never create an overhang. Changing the ballot would probably need a referendum, given that 2011 endorsed MMP as it is.</li>
-<li><strong>It squeezes small parties.</strong> A Green voter in a marginal seat who wants to keep National out would have to give Labour their party vote as well.</li>
-<li><strong>It doesn't end overhang from concentrated support.</strong> Te Pāti Māori's electorate candidates won about 3% of all candidate votes in 2026. Counted as party votes, that would still leave it about one seat over.</li>
-</ul>
-<p>The transfer is the same idea applied only where it's needed. It counts a split ballot as a single vote only when that ballot elected an MP whose seat isn't covered, and only to the extent needed to cover it. Every other split is left alone.</p>
-<p><strong>Weighted voting in the House</strong> (Option 6, proposed in the open letter). Overhang MPs take their seats, but each party's votes in the House are weighted by its party vote.</p>
-<ul>
-<li><strong>It removes the overhang's effect on divisions</strong>, including confidence and supply, without moving any votes.</li>
-<li><strong>It leaves everything else in place.</strong> The House still grows. Overhang MPs still bring select-committee places, speaking time, funding and ministerial posts. MPs would no longer have equal votes. Conscience votes would need their own rule.</li>
-<li><strong>It treats the symptom in one place</strong> rather than changing what the ballot does.</li>
-</ul>
-<p><strong>The rest of the list.</strong></p>
-<ul>
-<li><strong>Ranked-choice or multi-member electorates</strong> (Option 7) address plurality winners. They don't stop the split-list play: an ACT voter can rank the National candidate first as easily as tick them.</li>
-<li><strong>Abolishing the Māori seats</strong> (Option 8) is a political non-starter, and it wouldn't touch National's overhang, which was 6 of the 10 extra seats in 2026.</li>
-<li><strong>Abolishing electorates</strong> (Option 9) is the pure-PR benchmark in section 4. It ends overhang by ending local representation.</li>
-</ul>
-<p><strong>Lowering the threshold and ending coat-tailing</strong> (the 2023 Review) answer a different problem: votes for parties that miss the threshold. They complement any overhang rule rather than replacing one. The Backup Vote (section 3.3) is this project's contribution to that debate.</p>
-<p><strong>Where this leaves the transfer.</strong> It is the only proposal on the list that does all four of these:</p>
-<ul>
-<li>seats every electorate winner, including every Māori-electorate MP;</li>
-<li>keeps the House at or near its base: a median of 0–1 seats above it, and at most 9 above at 141 seats. Gaming can't push it higher;</li>
-<li>applies one rule to both blocs;</li>
-<li>leaves straight ballots, and splits that create no overhang, untouched.</li>
-</ul>
-<p>Its price is that some split voters' party votes count partly for the party they elected locally. Section 5 sets out that cost in full.</p>
-<h3 id="62-what-critics-will-say">6.2 What critics will say</h3>
-<p><strong>"This isn't new."</strong> Agreed, in principle.</p>
-<ul>
-<li>Since 1956, German law has excluded the party votes of voters who elect an independent, to stop them gaining a "double vote weight". The Constitutional Court upheld the rule in 1957 and 1988. In 1988 it named overhang as the exception that splitting can exploit.</li>
-<li>The transfer extends that rule to overhang, and counts the vote for the party the voter elected rather than discarding it.</li>
-<li>New Zealand gives the opposite answer for independents: the list seats shared out are reduced, so every other party pays. The 2023 Review recommended the same treatment for overhang.</li>
-<li>No published proposal of the ballot-level, overhang-only transfer was found. The search was not exhaustive; see the <a href="../report/prior-art.html">review of prior art</a>.</li>
-</ul>
-<p><strong>"Vote linkage has been gamed before."</strong> Yes, but through a different kind of link.</p>
-<ul>
-<li>Italy's <a href="https://en.wikipedia.org/wiki/Scorporo"><em>scorporo</em></a> subtracted votes from the list linked to a winning candidate, and was defeated by decoy lists in 2001.</li>
-<li>The transfer follows each voter's own ballot, not a declared link. A decoy party gains nothing, because the transfer counts back the party votes actually cast on the ballots that elected the winner.</li>
-</ul>
-<p><strong>"The party vote is the one that counts"</strong> (the MMP defender; compare Tom Peoples, <a href="https://thespinoff.co.nz/politics/23-11-2026/in-defence-of-mmp">"In defence of MMP"</a>, The Spinoff, 23 November). The split voter is "weighting local representation", and a rule that changes the value of their party vote penalises a choice the ballot invites.</p>
-<ul>
-<li>When the seat is covered by the party's own votes, nothing changes. The transfer bites only when the voter's electorate vote has created a seat that their party vote doesn't pay for. At that point the voter isn't just choosing a local MP, but adding a seat to one party while funding another.</li>
-<li>Expect a call for a referendum.</li>
-</ul>
-<p><strong>"You're giving my voters' votes to National"</strong> (the partner-party politician). There is a real weakness here. The uniform fraction includes safe-seat and cross-bloc personal votes: in 2026, about 9,900 Labour and 4,800 Green votes counted for National. The pivotal-ballot variant is the answer being tested.</p>
-<p><strong>"The problem is 71 electorates against 50 list seats"</strong> (the structuralist). Conceded. Once splitting stops, the remaining overhang comes from plurality wins, which the transfer can't fix. That is why the evidence favours the transfer <em>with</em> more list seats.</p>
-<p><strong>"Nobody can say which voter caused which overhang seat."</strong> This was one of the German Court's reasons in 1997 for not treating overhang as double vote weight. The transfer doesn't try to identify individuals. It attributes the overhang collectively to the split ballots behind the overhanging party's winners. Straight-ticket ballots aren't double counted, which is why the transfer leaves them alone.</p>
-<p><strong>"It needs new counting machinery"</strong> (the administrator). True. The official count would need the party-vote × candidate table for each electorate, which is currently published only as statistics after the count.</p>
-<p><strong>"The models are yours"</strong> (the methodologist). Also true. The adaptation and escalation responses are reasoned judgements, varied across ranges but not observed, and the 2026 split votes are estimated. The code, inputs and stored results are published so the results can be checked (Appendix A).</p>
+<p>Apart from more list seats and the hard limit, these weren't simulated; the figures are seat arithmetic on the 2026 count.</p>
+<p><strong>Absorbing the overhang within a fixed House</strong> (Option 1) keeps the House at 120, but charges the parties that didn't create the overhang: in 2026 it would leave the right with 61 of 120 seats on 48.9% of the vote. It also leaves the payoff from splitting in place. Applied at 141 seats as a hard limit, it is affordable only with the transfer: without it, the bloc gap widens (1.33 → 1.65 points, against 1.19 with the transfer and a limit), some party loses two or more list seats in 91% of elections, and if gaming escalates the gap reaches 2.99 points, the worst of any option tested.</p>
+<p><strong>Compensation seats</strong> (Option 3; Germany 2013–2021) would take about 142 seats in 2026 to compensate National, and about 700 to compensate Te Pāti Māori too. Germany abandoned the rule after the Bundestag grew from a standard 598 seats to 736.</p>
+<p><strong>Party vote overrides electorate wins</strong> (Option 4; Germany's 2023 rule, upheld by its Constitutional Court in 2024) is the cleanest fix on paper, with the same bloc result as the transfer on 2026. But it would unseat 10 electorate MPs, including 4 of Te Pāti Māori's 5, two of whom won outright majorities: Debbie Ngarewa-Packer in Te Tai Hauāuru (54.5%) and Oriini Kaipara in Tāmaki Makaurau (52.5%). Removing majority-elected MPs from Māori electorates would be widely criticised as anti-Māori, with some justification, and we regard that as politically decisive. Exempting the Māori electorates would remove National's overhang and keep Te Pāti Māori's.</p>
+<p><strong>One combined vote</strong> (Option 5) ends split ballots for everyone, at every election, probably needs a referendum, and still leaves Te Pāti Māori about one seat over on its candidates' 2026 vote. The transfer is the same idea applied only where it's needed. <strong>Weighted voting in the House</strong> (Option 6) removes the overhang's effect on divisions but leaves the larger House and unequal MPs. Of the rest, ranked-choice electorates don't stop the split-list play, abolishing the Māori seats wouldn't touch National's overhang, and abolishing electorates ends overhang by ending local representation.</p>
+<p><strong>Lowering the threshold</strong> (the 2023 Review recommended 3.5%) addresses wasted votes, as the Backup Vote does, and complements any overhang rule. Comparing the two directly is the obvious next test for the Backup Vote.</p>
+<h3 id="62-potential-objections">6.2 Potential objections</h3>
+<p><strong>"This isn't new."</strong> Agreed, in principle. Since 1956 German law has excluded the party votes of voters who elect an independent, to stop them gaining a "double vote weight", and the Constitutional Court upheld it in 1957 and 1988. The transfer extends that idea to overhang and counts the vote for the party the voter elected rather than discarding it. No published proposal of a ballot-level, overhang-only transfer was found (see the <a href="../report/prior-art.html">review of prior art</a>).</p>
+<p><strong>"Vote linkage has been gamed before."</strong> Yes, but through a different kind of link. Italy's <a href="https://en.wikipedia.org/wiki/Scorporo"><em>scorporo</em></a> linked votes to declared lists and was defeated by decoy lists in 2001. The transfer follows each voter's own ballot, so a decoy gains nothing.</p>
+<p><strong>"The party vote is the one that counts"</strong> (compare Tom Peoples, <a href="https://thespinoff.co.nz/politics/23-11-2026/in-defence-of-mmp">"In defence of MMP"</a>, The Spinoff, 23 November). When the seat is covered by the party's own votes, nothing changes. The transfer bites only when a voter's electorate vote has created a seat their party vote doesn't pay for: at that point the voter is adding a seat to one party while funding another.</p>
+<p><strong>"It made 2026 less proportional."</strong> True on the raw index. 2026 was balanced; the transfer is insurance against the unbalanced election, and balanced elections are where it buys least (section 4).</p>
+<p><strong>"You're giving my voters' votes to National."</strong> A real weakness: the uniform fraction includes personal votes. The pivotal-ballot variant is the answer being tested.</p>
+<p><strong>"It needs new counting machinery."</strong> True. The official count would need the party-vote × candidate table for each electorate, currently published only after the count.</p>
+<p><strong>"The models are yours."</strong> Also true, which is why the main evidence for lopsided gaming (section 4.3) uses fixed ballots, with no behaviour model. The adaptation and escalation results rest on reasoned judgements, varied in strength but not observed. The code and data are published (Appendix A).</p>
+<p><strong>"It's too complicated"</strong> Voters ballot papers don't change. There's just an <em>occasional</em> behind-the-scenes change to the way they're counted. That change does introduce complexity. It also reduces complexity by removing split vote gaming considerations that voters face under the current MMP system. That said, there are definitely less complicated systems--for example, moving to a single vote system==but those alternative systems mostly involve much bigger changes from the current system.</p>
 <hr />
 <h2 id="7-conclusion">7. Conclusion</h2>
-<p><strong>The finding.</strong> If voters and parties adapt to the incentives each system creates, 141 seats with a reform is clearly better than 141 seats alone. It holds the House near its base size, removes the payoff from engineered splitting, and is more proportional on every proportionality measure. The two reforms differ on one judgement:</p>
-<ul>
-<li><strong>The Backup Vote at 141</strong> is best if votes for parties below the threshold should count towards a bloc's fair share: it has the lowest wrong-winner rate (3.7%) and bloc gap (1.00 points).</li>
-<li><strong>The transfer at 141</strong> is best if they shouldn't: it has the lowest wrong-winner rate on qualifying votes (1.7%) and the best standard index, and it affects far fewer voters (0.9% against 4.0%).</li>
-</ul>
-<p><strong>The assumption it rests on.</strong> That voters adapt. In the simulations, the transfer's cost falls and its proportionality gains appear because splitting behind overhanging winners declines once it stops paying. That is a modelled response. If voters kept splitting regardless, the fixed-ballot results would apply instead, and there the reforms are slightly <em>less</em> proportional than MMP at 141 on the standard index, while still better on House size and, for the transfer, on wrong winners.</p>
-<p><strong>Other limitations:</strong></p>
-<ul>
-<li><strong>The escalation scenarios show what happens if gaming spreads, not how likely it is.</strong></li>
-<li><strong>2026 split votes are estimated</strong> from 2023 patterns. The official statistics may change how much of National's overhang came from splitting rather than plurality wins; if much of it is plurality wins, the transfer covers less and looks more like a penalty on personal voting. Public claims about 2026 should wait for them.</li>
-<li><strong>Bloc assignments are judgements.</strong> Opportunity is counted with the left in the simulations. The transfer itself needs no blocs.</li>
-<li><strong>The Māori electorates are simplified</strong>, and the calibrated model over-predicts Māori-party wins in some years.</li>
-<li><strong>Costs outside the model</strong> are likely to decide the question in practice: the fiscal cost of extra MPs, new counting machinery, public acceptance, and how well the rule can be explained.</li>
-</ul>
-<p><strong>Still to come.</strong> This is a working draft, and two additions are planned:</p>
-<ul>
-<li><strong>2026 with real split votes.</strong> The Electoral Commission's split-vote statistics are due by 18 December. The 2026 figures in this report will then be recalculated from actual ballots instead of estimates.</li>
-<li><strong>A narrower transfer.</strong> A variant that moves only <em>pivotal</em> ballots, in seats where the split votes exceeded the winning margin, is being tested. It would spare split voters in safe seats and personal votes for popular MPs.</li>
-</ul>
-<p>Other variants have not been tested yet: a limit of one seat lost per party per election, the transfer without its wasted-vote first step, and fewer electorates instead of more list seats.</p>
+<p>The Overhang Transfer is insurance, not a cure-all:</p>
+<ol>
+<li><strong>When both sides game about equally</strong>, as in the elections so far and in futures where both blocs keep splitting, it controls the size of the House but is not clearly fairer between the blocs, and on the votes as cast it is slightly less proportional.</li>
+<li><strong>When one side games more than the other</strong>, it keeps fairness between the blocs where it would otherwise be lost: in the most lopsided elections it cuts the gap between the blocs' seat and vote shares by more than a third, and if one bloc escalates it holds that gap at its usual level.</li>
+<li><strong>Because gaming stops paying, parties no longer need to do it</strong>, and elections can be contested on policy rather than on ballot-splitting strategy.</li>
+</ol>
+<p>It works best with 20 more list seats, which do most of the work on overhang from plurality wins. The Backup Vote adds a separate gain in fairness between the blocs by rescuing wasted votes, and should be weighed against lowering the threshold. The costs are concrete: some split voters' votes counted partly for the party they elected locally, and partner parties losing seats in the first elections. Whether that is worth paying depends on how likely one-sided gaming is. 2026 suggests it is no longer hypothetical.</p>
+<p><strong>Still to come.</strong> The 2026 figures will be recalculated from the Electoral Commission's split-vote statistics, due by 18 December, and a narrower variant that moves only pivotal ballots is being tested.</p>
 <hr />
 <h2 id="appendix-a-method">Appendix A. Method</h2>
 <h3 id="common-framework">Common framework</h3>
 <ul>
-<li><strong>Ballots, not just totals.</strong> Every election, real or simulated, is held as a table of party vote × electorate candidate for each electorate. That is how each rule can see which ballots elected which MP, and where their party votes went.</li>
+<li><strong>Ballots, not just totals.</strong> Every election, real or simulated, is held as a table of party vote × electorate candidate for each electorate.</li>
 <li><strong>Seat rules.</strong> Sainte-Laguë allocation; a 5% threshold, waived for any party winning an electorate; qualification decided on raw party votes before anything is moved.</li>
-<li><strong>Base size.</strong> 121 seats, so that 71 electorates sit with 50 list seats (120 for the real 2005–2023 elections, as used at the time), and 141 for the larger House.</li>
-<li><strong>The systems.</strong> Every system was run on identical ballots: current MMP, the transfer (leftover grows or is absorbed), the transfer with the Backup Vote, all at 121 and 141 seats, and the Review's hard limit at 141.</li>
+<li><strong>Base size.</strong> 121 seats, so that 71 electorates sit with 50 list seats (120 for the real 2005–2023 elections), and 141 for the larger House.</li>
+<li><strong>The systems.</strong> Every system was run on identical ballots: current MMP, the transfer (leftover grows or is absorbed), the transfer with the Backup Vote, all at 121 and 141 seats, and the Review's hard limit at 141. "The transfer" in the main text is the version in which leftover overhang grows the House; absorbing it at 121 seats widens the bloc gap beyond MMP's (2.07 against 1.70 points).</li>
 </ul>
 <h3 id="real-elections">Real elections</h3>
-<p>The 2005–2023 elections recounted at 120 seats from the Electoral Commission's split-vote tables (MMP → transfer in each cell):</p>
+<p>The 2005–2023 elections recounted at 120 seats from the Electoral Commission's split-vote tables (MMP → transfer):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -831,7 +545,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <th>House</th>
 <th>Voters counted differently</th>
 <th>Bloc seat–vote gap, points</th>
-<th>Standard Gallagher</th>
+<th>Raw Gallagher</th>
 <th>Adjusted Gallagher</th>
 </tr>
 </thead>
@@ -901,32 +615,22 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </tr>
 </tbody>
 </table></div>
-<p>Every historical overhang was fully covered, so the House would have stayed at 120 every time; at most one party lost one seat; no election produced a minority-bloc majority under either rule. The differences in the indices are within a seat's rounding: one seat at 120 is 0.83 points of seat share.</p>
-<p><strong>2026</strong>, with split votes estimated: House 130 → 121; 12.6% of voters counted differently; no minority-bloc majority under either rule; bloc seat–vote gap 1.07 → 0.66 points; standard Gallagher 3.39 → 4.87; adjusted Gallagher 0.64 → 0.71. Two caveats. The adjusted index is approximate, because only the split ballots behind National's and Te Pāti Māori's winners are estimated. The bloc gap needs the 0.86% of votes for sub-threshold parties assigned to blocs; they are split evenly here, and the gap ranges from 0.64 to 1.50 under MMP depending on that choice, but the transfer narrows it by about 0.4 points under every allocation.</p>
+<p>Every overhang was fully covered and at most one party lost one seat. The differences are within a seat's rounding: one seat at 120 is 0.83 points of seat share.</p>
+<p><strong>2026</strong>, split votes estimated: House 130 → 121; 12.6% of voters counted differently; bloc gap 1.07 → 0.66 points; raw Gallagher 3.39 → 4.87; adjusted Gallagher 0.64 → 0.71 (approximate, because only the split ballots behind National's and Te Pāti Māori's winners are estimated). The bloc gap depends on how the 0.86% of votes for sub-threshold parties are assigned to blocs; split evenly here, it ranges from 0.64 to 1.50 under MMP, but the transfer narrows it by about 0.4 points under every allocation.</p>
 <h3 id="the-experiments">The experiments</h3>
 <ul>
-<li><strong>Experiment 1, a stress test.</strong> 5,000 synthetic elections spanning far more fragmented party systems and splitting rates than New Zealand has had: 2–5 parties per bloc, blocs from 30:70 to 70:30, and strategic splitting anywhere from 0% to 100%. Ballots are fixed. The median overhang is 13. See <a href="../report/experiment-1.html"><code>experiment1_report.md</code></a>.</li>
-<li><strong>Experiment 2, New Zealand.</strong> 5,000 synthetic elections, every parameter drawn from the seven elections from 2005 to 2023 (495 per-electorate split-vote tables). Voter behaviour is fitted to each election's electorate results by approximate Bayesian computation. Ballots are fixed. See <a href="../report/experiment-2.html"><code>report_experiment2.md</code></a>.</li>
-<li><strong>Experiment 3, adaptation.</strong><ul>
-<li>1,000 futures of five elections (2029–2041) from the 2026 result. Events outside strategy (swings, party drift, new parties) are shared across systems within a future.</li>
-<li>Voters' and parties' responses depend on what each system's last election taught them. Examples: partners campaign for two ticks after losing seats to transfers; Te Pāti Māori rebuilds its party vote when its overhang no longer pays.</li>
-<li>The responses were reasoned through by hand for ten futures, encoded as rules, and run with each rule's strength drawn per future from a range around the hand-reasoned value. The ranking of systems doesn't hinge on those strengths: no drawn strength correlates with a future's bloc fairness beyond 0.10. The rules' form was not varied, and they were written by the same analyst who proposed the transfer.</li>
-<li>Two scenarios add escalation of the split-list strategy under current rules. Under escalation MMP reaches 20 seats above base at the median and up to 181 seats, with minority-bloc majorities in 9.6% of elections; MMP at 141 reaches 198 seats and 8.0%. The reforms are unaffected by construction, because the split ballots behind an engineered overhang are exactly what the transfer counts back.</li>
-<li>See <a href="../report/experiment-3.html"><code>report_experiment3.md</code></a>.</li>
+<li><strong>Experiment 1, a stress test.</strong> 5,000 synthetic elections: 2–5 parties per bloc, blocs from 30:70 to 70:30, and strategic splitting from 0% to 100%. Ballots are fixed. See <a href="../report/experiment-1.html"><code>experiment1_report.md</code></a>.</li>
+<li><strong>Experiment 2, New Zealand.</strong> 5,000 synthetic elections, every parameter drawn from 2005–2023 (495 per-electorate split-vote tables), with voter behaviour fitted to each election's electorate results by approximate Bayesian computation. Ballots are fixed. See <a href="../report/experiment-2.html"><code>report_experiment2.md</code></a>.</li>
+<li><strong>Experiment 3, adaptation.</strong> 1,000 futures of five elections (2029–2041) from the 2026 result. Events outside strategy (swings, party drift, new parties) are shared across systems within a future. Voters' and parties' responses depend on what each system's last election taught them. They were reasoned through by hand for ten futures, encoded as rules, and run with each rule's strength drawn per future from a range; no drawn strength correlates with a future's bloc fairness beyond 0.10. The rules' form was not varied, and they were written by the same analyst who proposed the transfer. Two scenarios add escalation of the split-list strategy under current rules. See <a href="../report/experiment-3.html"><code>report_experiment3.md</code></a>.</li>
+<li><strong>Paradox test.</strong> 160,000 small perturbations of 2,000 elections from Experiments 1 and 2 (<a href="https://github.com/bjsmith/equalcount/blob/main/paradox_summary.md"><code>paradox_summary.md</code></a>).</li>
 </ul>
-</li>
-<li><strong>Paradox test.</strong> Small changes to the ballots of 2,000 elections from Experiments 1 and 2 (160,000 perturbations), checking whether any party or bloc gains votes but loses seats (<a href="https://github.com/bjsmith/equalcount/blob/main/paradox_summary.md"><code>paradox_summary.md</code></a>).</li>
-</ul>
+<p><strong>Lopsidedness</strong> (section 4.3) is computed for each Experiment 2 election from its ballots under current rules at 121 seats: each party's overhang is its electorates minus its Sainte-Laguë entitlement, summed by bloc, and the measure is the difference between the two blocs' totals. It is defined before any rule is applied, so it groups the same elections for every option. It was not used for Experiment 3, where each system's futures diverge and the groups would not line up.</p>
 <p>Rates carry a 95% Monte Carlo margin, clustered by future in Experiment 3.</p>
 <h3 id="reproducibility">Reproducibility</h3>
-<ul>
-<li><strong>All the experimental code, inputs and summary results are public</strong> in the <a href="https://github.com/bjsmith/equalcount">project's GitHub repository</a>. The raw ballot states are too large for the repository and are attached to its latest release.</li>
-<li><strong>The raw ballot state of every election is stored</strong>, real and simulated: 7 + 5,000 + 5,000 + 3 × 50,000 elections in <code>runs/&lt;experiment&gt;/records.jsonl.gz</code>. Each state holds national party × candidate tables, the ballots behind each winner, each electorate's winner and margin, and every system's seat allocation and transfer details.</li>
-<li><strong>Every measure in this report is computed from those files</strong> by <a href="https://github.com/bjsmith/equalcount/blob/main/measures.py"><code>measures.py</code></a>. Changing a measure means recomputing, not rerunning the simulations. Full tables, including everything not shown here, are in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a>, generated by <a href="https://github.com/bjsmith/equalcount/blob/main/analyse_measures.py"><code>analyse_measures.py</code></a>.</li>
-</ul>
+<p>All the experimental code, inputs and summary results are public in the <a href="https://github.com/bjsmith/equalcount">project's GitHub repository</a>; the raw ballot states (<code>runs/&lt;experiment&gt;/records.jsonl.gz</code>) are attached to its latest release. Every measure is computed from those files by <a href="https://github.com/bjsmith/equalcount/blob/main/measures.py"><code>measures.py</code></a>; full tables are in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a>, generated by <a href="https://github.com/bjsmith/equalcount/blob/main/analyse_measures.py"><code>analyse_measures.py</code></a>.</p>
 <hr />
 <h2 id="appendix-b-measures">Appendix B. Measures</h2>
-<p><strong>Headline measures</strong> (lower is better on every one):</p>
+<p><strong>Headline measures</strong> (lower is better on every one). Blocs are left and right, with centrists counted with their likely ally and Opportunity with the left; votes for parties below the threshold count towards their bloc's total.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -944,15 +648,11 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <td>Share of all voters any part of whose party vote is counted for a party other than the one ticked</td>
 </tr>
 <tr>
-<td>Minority-bloc majority</td>
-<td>The bloc with fewer party votes (sub-threshold votes included; centrists counted with their ally) holds a majority of seats; % of elections</td>
-</tr>
-<tr>
 <td>Bloc seat–vote gap</td>
-<td>The difference, in percentage points, between a bloc's share of seats and its share of all party votes. With two blocs this is exactly the Gallagher index computed on blocs. Medians shown; 90th percentiles and paired differences are in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a></td>
+<td>The difference, in percentage points, between a bloc's share of seats and its share of all party votes. With two blocs this is exactly the Gallagher index computed on blocs. Medians, unless "worst 10%": the mean over the worst tenth of elections</td>
 </tr>
 <tr>
-<td>Standard Gallagher</td>
+<td>Raw Gallagher</td>
 <td>Least-squares gap between seat shares and shares of all party votes as cast</td>
 </tr>
 <tr>
@@ -973,7 +673,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </thead>
 <tbody>
 <tr>
-<td>Standard</td>
+<td>Raw</td>
 <td>All party votes, as cast</td>
 <td>Current MMP</td>
 <td><code>gallagher_all</code></td>
@@ -998,34 +698,101 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </tr>
 </tbody>
 </table></div>
-<p>Versions of the one-share indices that let <em>any</em> qualifying electorate candidate carry a voter's share, not only winners, were computed as a sensitivity check. They are much more permissive and read close to zero for almost every system.</p>
-<p><strong>Properties that matter for reading the results:</strong></p>
+<p>At 141 seats:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Option at 141</th>
+<th>Raw</th>
+<th>Qualifying parties</th>
+<th>One-share</th>
+<th>Adjusted</th>
+<th>Sainte-Laguë index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exp 3 (adapt)</td>
+<td>MMP</td>
+<td>3.84</td>
+<td>3.23</td>
+<td>0.88</td>
+<td>0.92</td>
+<td>26.2</td>
+</tr>
+<tr>
+<td>Exp 3 (adapt)</td>
+<td>+ transfer</td>
+<td>3.35</td>
+<td>0.80</td>
+<td>0.18</td>
+<td>0.26</td>
+<td>6.3</td>
+</tr>
+<tr>
+<td>Exp 3 (adapt)</td>
+<td>+ transfer and Backup Vote</td>
+<td>3.58</td>
+<td>1.52</td>
+<td>0.18</td>
+<td>0.21</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>Exp 2 (fixed)</td>
+<td>MMP</td>
+<td>3.41</td>
+<td>0.87</td>
+<td>0.27</td>
+<td>0.56</td>
+<td>9.4</td>
+</tr>
+<tr>
+<td>Exp 2 (fixed)</td>
+<td>+ transfer</td>
+<td>3.50</td>
+<td>0.93</td>
+<td>0.26</td>
+<td>0.55</td>
+<td>9.5</td>
+</tr>
+<tr>
+<td>Exp 2 (fixed)</td>
+<td>+ transfer and Backup Vote</td>
+<td>3.70</td>
+<td>1.70</td>
+<td>0.55</td>
+<td>0.58</td>
+<td>9.6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading the measures:</strong></p>
 <ul>
-<li><strong>The standard index has a floor.</strong> It counts votes for parties below the threshold (about 4% of the vote in Experiment 3), which win no seats under any rule. That floor dominates it: with the transfer at 141, the qualifying-parties index is 0.80 but the standard index is 3.35.</li>
-<li><strong>The one-share indices are best cases, so they can reach zero.</strong> A Gallagher index on fixed vote shares can't reach zero, because seats are whole numbers. The one-share indices instead pick, among all the ways of counting each voter once, the one that fits the seats best, and fractions of split ballots can absorb the rounding. They read zero in 12–24% of adapting-future elections under the reforms and pure PR, and in 1–2% under MMP. A zero means "consistent with one share per voter", not "perfectly proportional".</li>
-<li><strong>The one-share indices don't penalise a larger House.</strong> They compare seat <em>shares</em> with vote shares. Under MMP the double count shows up as a bigger House that dilutes everyone else, and these indices can't see that, which is why they must be read alongside House size.</li>
-<li><strong>The minority-bloc majority depends on the yardstick.</strong> Counting sub-threshold votes in the bloc totals (the headline) favours the Backup Vote, which counts exactly those votes. Counting qualifying votes favours the transfer.</li>
+<li><strong>The raw index has a floor.</strong> It counts votes for parties below the threshold, which win no seats under any rule: with the transfer at 141, the qualifying-parties index is 0.80 but the raw index is 3.35.</li>
+<li><strong>The one-share indices are best cases, so they can reach zero.</strong> A Gallagher index on fixed vote shares can't, because seats are whole numbers. The one-share indices pick, among all the ways of counting each voter once, the one that fits the seats best, and fractions of split ballots can absorb the rounding. A zero means "consistent with one share per voter", not "perfectly proportional". They also can't see a larger House, so they must be read alongside House size.</li>
+<li><strong>The bloc yardstick matters.</strong> Counting sub-threshold votes in the bloc totals (the headline) favours the Backup Vote, which counts exactly those votes; counting only votes for parties in Parliament favours the transfer.</li>
+<li><strong>Why there is no wrong-winner rate.</strong> The share of elections in which the bloc with fewer votes wins a majority was computed (<code>inversion_all</code> in <a href="https://github.com/bjsmith/equalcount/blob/main/measures.py"><code>measures.py</code></a>; results in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a>) but isn't reported. It is a threshold-crossing version of the bloc gap, so it says the same thing less steadily, and at these rates (3–7% of elections) the differences between options are mostly within the margin of error. It is also dominated by votes wasted below the threshold, which no overhang rule touches: pure PR with a 5% threshold produces about as many wrong winners as current MMP on the same ballots (5.3% against 5.7% in the simulated futures; 7.7% against 6.8% in typical elections).</li>
 </ul>
-<p>The Sainte-Laguë and Loosemore–Hanby indices, bloc deficits in seats on four yardsticks, minority-bloc majority with centrists set aside, and the tails of every measure are in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a>. How the measures were chosen is set out in <a href="https://github.com/bjsmith/equalcount/blob/main/measures_deliberations_combined.md"><code>measures_deliberations_combined.md</code></a>.</p>
+<p>How the measures were chosen is set out in <a href="https://github.com/bjsmith/equalcount/blob/main/measures_deliberations_combined.md"><code>measures_deliberations_combined.md</code></a>.</p>
 <hr />
 <h2 id="appendix-c-glossary">Appendix C. Glossary</h2>
 <p id="gloss-mmp"><strong>MMP (mixed-member proportional).</strong> New Zealand's electoral system since 1996. Each voter casts a party vote and an electorate vote. Party votes decide each party's share of the seats; electorate votes elect local MPs, who count towards their party's share. List MPs fill the rest.</p>
 <p id="gloss-overhang"><strong>Overhang.</strong> When a party wins more electorates than its party vote entitles it to. Under current law the party keeps the extra seats and the House grows to fit them, so other parties keep their full share.</p>
-<p id="gloss-house"><strong>House above base.</strong> How many seats Parliament has beyond its intended size: 120 today, 121 in the simulations (71 electorates plus 50 list seats) or 141 with 20 more list seats. Under current law every overhang seat adds one.</p>
-<p id="gloss-split"><strong>Split ballot.</strong> A ballot whose two ticks go to different parties: an electorate vote for one party's candidate and a party vote for another. Often tactical, as when a minor party's supporters tick a larger ally's local candidate; sometimes a personal vote for a popular MP.</p>
+<p id="gloss-lopsided"><strong>Lopsided overhang.</strong> When one bloc's overhang is larger than the other's under current rules, so the overhangs don't cancel out. Measured here as the difference, in seats, between the two blocs' overhangs.</p>
+<p id="gloss-house"><strong>House above base.</strong> How many seats Parliament has beyond its intended size: 120 today, 121 in the simulations (71 electorates plus 50 list seats) or 141 with 20 more list seats.</p>
+<p id="gloss-split"><strong>Split ballot.</strong> A ballot whose two ticks go to different parties: an electorate vote for one party's candidate and a party vote for another. Often tactical; sometimes a personal vote for a popular MP.</p>
 <p id="gloss-splitlist"><strong>Split-list strategy.</strong> A deliberate version of splitting: a bloc's main party wins electorates while its supporters give their party votes to a partner. The electorate seats become overhang, and the bloc gains seats beyond its share of the vote.</p>
 <p id="gloss-threshold"><strong>Threshold.</strong> A party needs 5% of the party vote, or one electorate, to share in list seats. Party votes for parties below it elect no one.</p>
 <p id="gloss-plurality"><strong>Plurality win.</strong> Winning an electorate with the most votes but well short of half, usually against a divided opposition. Overhang from plurality wins has few split ballots behind it, so the transfer has little to work with.</p>
-<p id="gloss-gallagher"><strong>Gallagher index.</strong> The standard measure of how far seat shares are from vote shares. Square each party's gap between its percentage of seats and its percentage of votes, add them up, halve the total and take the square root. 0 means seats match votes exactly, which whole seats almost never allow; New Zealand's elections since 2005 score about 1 to 4 on the standard version, which uses all party votes as cast.</p>
-<p id="gloss-adj"><strong>Adjusted Gallagher index.</strong> A Gallagher index measured against what each voter would contribute if counted exactly once: through their party vote, or through their electorate vote if that vote elected an MP. Voters whose party vote is below the threshold are counted for their winning electorate candidate's party. It is a best case over the ways of counting, so unlike the standard index it can reach zero. It leans towards the reforms and is always shown next to the standard index (Appendix B).</p>
-<p id="gloss-sli"><strong>Sainte-Laguë.</strong> The formula New Zealand uses to share out seats in proportion to party votes. The <em>Sainte-Laguë index</em> is a proportionality measure built on the same logic. It weights each gap by the party's size, so small parties that are over- or under-represented count heavily.</p>
+<p id="gloss-gallagher"><strong>Gallagher index.</strong> The standard measure of how far seat shares are from vote shares. Square each party's gap between its percentage of seats and its percentage of votes, add them up, halve the total and take the square root. 0 means seats match votes exactly, which whole seats almost never allow; New Zealand's elections since 2005 score about 1 to 4 on the version this report calls <em>raw</em>, which compares seats with all party votes as cast.</p>
+<p id="gloss-adj"><strong>Adjusted Gallagher index.</strong> A Gallagher index measured against what each voter would contribute if counted exactly once: through their party vote, or through their electorate vote if that vote elected an MP. Voters whose party vote is below the threshold are counted for their winning electorate candidate's party. It is adapted to the design of both MMP, which leaves sub-threshold votes out of the share-out of seats, and the transfer, which counts each voter once, so it measures each system against what it sets out to do. It is a best case over the ways of counting, so unlike the raw index it can reach zero. It leans towards the reforms and is always shown next to the raw index.</p>
 <p id="gloss-bloc"><strong>Bloc.</strong> The group of parties that would govern together: left (Labour, Green, Te Pāti Māori; Opportunity in the simulations) or right (National, ACT, NZ First). The transfer itself doesn't use blocs; they are used only to measure who would govern.</p>
-<p id="gloss-mbm"><strong>Minority-bloc majority.</strong> An election in which the bloc with fewer party votes wins a majority of seats. Political scientists also call this a <em>majority reversal</em> or <em>electoral inversion</em>; this report sometimes says "wrong winner". Sub-threshold votes count towards their bloc's total.</p>
 <p id="gloss-blocgap"><strong>Bloc seat–vote gap.</strong> The difference, in percentage points, between a bloc's share of seats and its share of party votes. A gap of 2 points means one bloc holds about 2.4 seats more than its vote share at 121 seats. With two blocs this equals the Gallagher index computed on blocs instead of parties.</p>
-<p id="gloss-touched"><strong>Voters whose party vote counts differently.</strong> The share of all voters any part of whose party vote is counted for a party other than the one they ticked. It is the reforms' direct cost. It counts a voter even when only a fraction of their vote is moved, so it overstates the votes' worth actually moved.</p>
+<p id="gloss-touched"><strong>Voters whose party vote counts differently.</strong> The share of all voters any part of whose party vote is counted for a party other than the one they ticked. It counts a voter even when only a fraction of their vote is moved, so it overstates the votes' worth actually moved.</p>
 <p id="gloss-bv"><strong>Backup Vote.</strong> An extension of the transfer: at every election, a party vote for a party below the threshold is counted for the voter's electorate candidate's party, if that party is in Parliament.</p>
 <p id="gloss-fixed"><strong>Fixed ballots.</strong> Tests in which voters cast the same ballots whatever the rules: the real elections from 2005 to 2026, and Experiments 1 and 2. They show what each rule does to a given set of votes, but not how voters would respond to it.</p>
-<p id="gloss-exp3"><strong>Experiment 3 (adapting futures).</strong> A behavioural simulation of five future elections, from 2029 to 2041, run 1,000 times from the 2026 result. Between elections, voters and parties change strategy in response to what each system rewarded or punished last time. The responses are rules the author reasoned out and varied in strength, not observed behaviour.</p>
 <p id="gloss-paradox"><strong>Monotonicity paradox.</strong> A party gains party votes and ends up with fewer seats. It can happen under the transfer because extra votes can change how much overhang has to be covered.</p>
 <hr />
 <h2 id="appendix-d-sources">Appendix D. Sources</h2>
@@ -1054,16 +821,12 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <td>Every measure, for every system and experiment, from the stored raw results</td>
 </tr>
 <tr>
-<td><code>runs/&lt;experiment&gt;/records.jsonl.gz</code>, <code>measures.csv</code></td>
-<td>Raw ballot states and allocations; derived measures</td>
-</tr>
-<tr>
 <td><a href="https://github.com/bjsmith/equalcount/blob/main/measures.py"><code>measures.py</code></a>, <a href="https://github.com/bjsmith/equalcount/blob/main/analyse_measures.py"><code>analyse_measures.py</code></a></td>
 <td>Shared measures and comparator rules; the summary tables</td>
 </tr>
 <tr>
 <td><a href="https://github.com/bjsmith/equalcount/blob/main/measures_deliberations_combined.md"><code>measures_deliberations_combined.md</code></a></td>
-<td>How the measures were chosen, and the reasoning behind this report's framing</td>
+<td>How the measures were chosen</td>
 </tr>
 <tr>
 <td><a href="https://github.com/bjsmith/equalcount/blob/main/paradox_summary.md"><code>paradox_summary.md</code></a></td>
@@ -1078,8 +841,8 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <td>The current debate</td>
 </tr>
 <tr>
-<td>Independent Electoral Review, Final Report (2023), paras. 4.88–4.103 and 4.106–4.111, Recommendations R9–R10</td>
-<td>The absorption rule and its stated drawbacks; the 60:40 ratio of electorate to list seats</td>
+<td>Independent Electoral Review, Final Report (2023), paras. 4.88–4.111, Recommendations R9–R10</td>
+<td>The absorption rule; the 60:40 ratio of electorate to list seats</td>
 </tr>
 <tr>
 <td>Royal Commission on the Electoral System, Report (1986), pp. 126–127</td>
