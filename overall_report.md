@@ -66,7 +66,7 @@ More list seats mean a party needs a smaller share of the vote to cover its elec
 
 ### 3.2 The Overhang Transfer
 
-The count is unchanged unless a party overhangs. When one does:
+The count is unchanged unless a party overhangs. When one does (the full calculation is in Appendix B):
 
 1. **Apply the threshold** on raw party votes, so no transfer can push a party in or out of Parliament.
 2. **Use wasted votes first.** On ballots behind the overhanging party's *winning* candidates whose party vote went to a party below the threshold, count the party vote for the overhanging party, only as many as needed.
@@ -101,7 +101,7 @@ Every rule was applied to the same ballots, held as a table of party vote × ele
 - **Experiment 2:** 5,000 elections calibrated to New Zealand's 2005–2023 results.
 - **Experiment 3:** 1,000 futures of five elections from 2026, in which voters and parties respond to each system's incentives. Those responses are modelled, not observed. Two further scenarios let the split-list strategy spread under current rules.
 
-The first three use [fixed ballots](#gloss-fixed): voters behave the same whatever the rules. Five measures are used throughout (Appendix B), including raw and adjusted versions of the [Gallagher index](#gloss-gallagher):
+The first three use [fixed ballots](#gloss-fixed): voters behave the same whatever the rules. Five measures are used throughout (Appendix C), including raw and adjusted versions of the [Gallagher index](#gloss-gallagher):
  - The **raw** index compares seats with every party vote as cast.
  - The **[adjusted](#gloss-adj)** index is adapted to the design of both MMP and the transfer, so that it measures each system against what it sets out to do. Like MMP's allocation of seats, it leaves out votes for parties below the threshold. Like the transfer, it counts each voter once: a split voter whose electorate vote elected an MP can count through that vote instead of their party vote. (A sub-threshold voter whose electorate vote elected an MP is counted for that MP's party, as under the Backup Vote.)
 
@@ -310,7 +310,47 @@ All the experimental code, inputs and summary results are public in the [project
 
 ---
 
-## Appendix B. Measures
+## Appendix B. The transfer, step by step
+
+This is the calculation behind section 3.2, as coded in `mc_overhang.py` (`proposed_system`) and, for 2026, `model_2026.py`.
+
+**Inputs.** Each party's raw party votes, and the number of electorates it won, *E*. For each party *P* that wins electorates, two counts from the split-vote tables, taken only from the electorates *P* won:
+
+- **wasted votes**, *w*<sub>P</sub>: ballots with the electorate vote for *P*'s winning candidate and the party vote for a party below the threshold;
+- **eligible split votes**, *s*<sub>P,q</sub>: ballots with the electorate vote for *P*'s winning candidate and the party vote for another qualifying party *q*. Their total over all *q* is *S*<sub>P</sub>.
+
+Ballots behind losing candidates are never used.
+
+1. **Apply the threshold.** A party qualifies with 5% of the party vote or one electorate, counted on raw votes. The list of qualifying parties is fixed before any vote moves.
+2. **Check for overhang.** Allocate the House (*H* = 120, 121 or 141 seats) by Sainte-Laguë on raw votes. Party *P* overhangs if *E*<sub>P</sub> is more than its entitlement. If no party does, that is the result.
+3. **Adjust the votes.** Using a share *u* of *P*'s wasted votes and a fraction *f* of its eligible split votes:
+    - *P* gains *u* × *w*<sub>P</sub> + *f* × *S*<sub>P</sub>;
+    - each other qualifying party *q* loses *f* × *s*<sub>P,q</sub>.
+
+    *f* stays at 0 until *u* reaches 1, so wasted votes, which cost no other party anything, are used first. Every eligible ballot gives up the same fraction of its party vote, so each party loses in proportion to how many of its voters split this way.
+
+4. **Find the smallest transfer that covers the overhang.** *P* is covered when its Sainte-Laguë entitlement on the adjusted votes reaches *E*<sub>P</sub>. Raise *u* from 0 to 1, then *f* from 0 to 1, and stop at the smallest value that covers it (found by bisection). Each vote moved raises *P* and lowers a rival at the same time, so there is no number of votes to aim for that can be set in advance: working out a target with the rivals' votes held fixed, then also taking the votes off them, would move more than needed. The explainer gives the same answer in closed form, as the point at which *P*'s quotient overtakes each rival quotient (`overhang-transfer-explainer.md`).
+5. **More than one overhanging party.** One party's transfer changes the votes of the parties another is competing with, so the transfers are solved one party at a time and repeated until none changes. While a party is being solved, any other party that cannot be covered keeps its electorates and the rest share the remaining seats.
+6. **If the overhang can't be covered.** If *u* = 1 and *f* = 1 still leave *P* short, all of its wasted and eligible split votes are moved and *P* keeps its electorates. In the version used in the main text the House grows by the remainder, as now. In the "absorbed" version the remainder comes out of the other parties' seats within *H*, as the Independent Electoral Review recommended.
+7. **Allocate.** Allocate *H* seats by Sainte-Laguë on the adjusted votes. Each party gets the larger of that and its electorates.
+
+**Worked example: 2026** (official count, split votes estimated). At 120 seats National's 40 electorates were 6 more than its entitlement of 34. All 3,073 wasted votes behind its winners were used (*u* = 1), which was not enough. The overhang was covered at *f* = 0.455 of its 288,861 eligible split votes:
+
+| Party vote on the split ballot | Eligible split votes | Counted for National (× 0.455) |
+|---|---|---|
+| ACT | 165,528 | 75,237 |
+| NZ First | 67,396 | 30,633 |
+| Opportunity | 23,374 | 10,624 |
+| Labour | 21,709 | 9,867 |
+| Green | 10,623 | 4,828 |
+| Te Pāti Māori | 231 | 105 |
+| **Total** | **288,861** | **131,295** |
+
+With the wasted votes, 134,368 votes' worth was counted for National (rows differ from the total by rounding). Te Pāti Māori won 5 electorates on an entitlement of 1. Moving every ballot behind its winners (*u* = 1, *f* = 1: 1,010 wasted votes and 72,385 split votes, mostly Green and Labour) still left it one seat short, so the House is 121.
+
+---
+
+## Appendix C. Measures
 
 **Headline measures** (lower is better on every one). Blocs are left and right, with centrists counted with their likely ally and Opportunity with the left; votes for parties below the threshold count towards their bloc's total.
 
@@ -352,7 +392,7 @@ How the measures were chosen is set out in `measures_deliberations_combined.md`.
 
 ---
 
-## Appendix C. Glossary
+## Appendix D. Glossary
 
 **MMP (mixed-member proportional).** New Zealand's electoral system since 1996. Each voter casts a party vote and an electorate vote. Party votes decide each party's share of the seats; electorate votes elect local MPs, who count towards their party's share. List MPs fill the rest.
 {: #gloss-mmp }
@@ -404,7 +444,7 @@ How the measures were chosen is set out in `measures_deliberations_combined.md`.
 
 ---
 
-## Appendix D. Sources
+## Appendix E. Sources
 
 | Source | Contents |
 |---|---|

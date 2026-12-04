@@ -106,11 +106,11 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <div class="layout">
 <aside class="toc"><div class="toc-inner">
   <details open><summary class="meta" style="cursor:pointer;margin-bottom:8px">Contents</summary>
-  <ul><li><a href="#summary">Summary</a></li><li><a href="#1-overhang-in-new-zealand">1. Overhang in New Zealand</a></li><li><a href="#2-the-principle-one-voter-one-share">2. The principle: one voter, one share</a></li><li><a href="#3-the-changes">3. The changes</a></li><li><a href="#4-what-the-evidence-shows">4. What the evidence shows</a></li><li><a href="#5-costs-and-the-cost-of-not-changing">5. Costs, and the cost of not changing</a></li><li><a href="#6-the-debate">6. The debate</a></li><li><a href="#7-conclusion">7. Conclusion</a></li><li><a href="#appendix-a-method">Appendix A. Method</a></li><li><a href="#appendix-b-measures">Appendix B. Measures</a></li><li><a href="#appendix-c-glossary">Appendix C. Glossary</a></li><li><a href="#appendix-d-sources">Appendix D. Sources</a></li></ul></details>
+  <ul><li><a href="#summary">Summary</a></li><li><a href="#1-overhang-in-new-zealand">1. Overhang in New Zealand</a></li><li><a href="#2-the-principle-one-voter-one-share">2. The principle: one voter, one share</a></li><li><a href="#3-the-changes">3. The changes</a></li><li><a href="#4-what-the-evidence-shows">4. What the evidence shows</a></li><li><a href="#5-costs-and-the-cost-of-not-changing">5. Costs, and the cost of not changing</a></li><li><a href="#6-the-debate">6. The debate</a></li><li><a href="#7-conclusion">7. Conclusion</a></li><li><a href="#appendix-a-method">Appendix A. Method</a></li><li><a href="#appendix-b-the-transfer-step-by-step">Appendix B. The transfer, step by step</a></li><li><a href="#appendix-c-measures">Appendix C. Measures</a></li><li><a href="#appendix-d-glossary">Appendix D. Glossary</a></li><li><a href="#appendix-e-sources">Appendix E. Sources</a></li></ul></details>
   <div class="group"><p>Report and appendices</p><ul><li><a href="../report/" aria-current="page">Full report</a></li><li><a href="../report/transfer-explainer.html">The proposal, explained</a></li><li><a href="../report/experiment-1.html">Experiment 1: stress test</a></li><li><a href="../report/experiment-2.html">Experiment 2: NZ elections 2005–2023</a></li><li><a href="../report/experiment-3.html">Experiment 3: futures from 2026</a></li><li><a href="../report/prior-art.html">Prior art</a></li></ul></div>
 </div></aside>
 <article>
-<p class="draft"><strong>Working draft.</strong> Last updated 4 December 2026. The analysis is still being refined and figures may change as simulations are rerun.</p>
+<p class="draft"><strong>Working draft.</strong> Last updated 5 December 2026. The analysis is still being refined and figures may change as simulations are rerun.</p>
 <h1 id="counting-each-vote-once-the-overhang-transfer">Counting each vote once: the Overhang Transfer</h1>
 <h3 id="a-rule-change-that-would-stop-overhang-being-used-to-win-elections-in-new-zealand-tested-on-the-elections-since-2005-the-2026-result-and-160000-simulated-elections">A rule change that would stop overhang being used to win elections in New Zealand, tested on the elections since 2005, the 2026 result, and 160,000 simulated elections</h3>
 <p><em>Draft for discussion, 29 November 2026. The 2026 figures use the official count; split votes are estimated from 2023 patterns until the Electoral Commission publishes its split-vote statistics (due by 18 December). The code behind every figure is on <a href="https://github.com/bjsmith/equalcount">GitHub</a>.</em></p>
@@ -179,7 +179,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <h3 id="31-more-list-seats">3.1 More list seats</h3>
 <p>More list seats mean a party needs a smaller share of the vote to cover its electorates: with 71 electorates and 50 list seats, a party winning 40 electorates needs about 33% of the qualifying vote; with 70 list seats, about 28%. The 1986 Royal Commission thought the ideal House would have about 140 seats, and the 2023 Independent Electoral Review recommended Parliament grow with the population (Recommendation R10) and fixing an uneven number of seats. 141 seats gets to a 50-50 ratio between list and electorate seats and is roughly proportional to the growth in square root population since Parliament's size was set to 120 in 1996. More list seats reduce overhang but, on their own, just leave engineered splitting as profitable as before.</p>
 <h3 id="32-the-overhang-transfer">3.2 The Overhang Transfer</h3>
-<p>The count is unchanged unless a party overhangs. When one does:</p>
+<p>The count is unchanged unless a party overhangs. When one does (the full calculation is in Appendix B):</p>
 <ol>
 <li><strong>Apply the threshold</strong> on raw party votes, so no transfer can push a party in or out of Parliament.</li>
 <li><strong>Use wasted votes first.</strong> On ballots behind the overhanging party's <em>winning</em> candidates whose party vote went to a party below the threshold, count the party vote for the overhanging party, only as many as needed.</li>
@@ -241,7 +241,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <li><strong>Experiment 2:</strong> 5,000 elections calibrated to New Zealand's 2005–2023 results.</li>
 <li><strong>Experiment 3:</strong> 1,000 futures of five elections from 2026, in which voters and parties respond to each system's incentives. Those responses are modelled, not observed. Two further scenarios let the split-list strategy spread under current rules.</li>
 </ul>
-<p>The first three use <a class="gloss" aria-expanded="false" href="#gloss-fixed">fixed ballots</a>: voters behave the same whatever the rules. Five measures are used throughout (Appendix B), including raw and adjusted versions of the <a class="gloss" aria-expanded="false" href="#gloss-gallagher">Gallagher index</a>:
+<p>The first three use <a class="gloss" aria-expanded="false" href="#gloss-fixed">fixed ballots</a>: voters behave the same whatever the rules. Five measures are used throughout (Appendix C), including raw and adjusted versions of the <a class="gloss" aria-expanded="false" href="#gloss-gallagher">Gallagher index</a>:
     - The <strong>raw</strong> index compares seats with every party vote as cast.
     - The <strong><a class="gloss" aria-expanded="false" href="#gloss-adj">adjusted</a></strong> index is adapted to the design of both MMP and the transfer, so that it measures each system against what it sets out to do. Like MMP's allocation of seats, it leaves out votes for parties below the threshold. Like the transfer, it counts each voter once: a split voter whose electorate vote elected an MP can count through that vote instead of their party vote. (A sub-threshold voter whose electorate vote elected an MP is counted for that MP's party, as under the Backup Vote.)</p>
 <p>Fairness between the blocs is measured by the <a class="gloss" aria-expanded="false" href="#gloss-blocgap">bloc seat–vote gap</a>: how far each governing bloc's share of seats is from its share of the party vote.</p>
@@ -629,7 +629,82 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <h3 id="reproducibility">Reproducibility</h3>
 <p>All the experimental code, inputs and summary results are public in the <a href="https://github.com/bjsmith/equalcount">project's GitHub repository</a>; the raw ballot states (<code>runs/&lt;experiment&gt;/records.jsonl.gz</code>) are attached to its latest release. Every measure is computed from those files by <a href="https://github.com/bjsmith/equalcount/blob/main/measures.py"><code>measures.py</code></a>; full tables are in <a href="https://github.com/bjsmith/equalcount/blob/main/runs/summary_measures.md"><code>runs/summary_measures.md</code></a>, generated by <a href="https://github.com/bjsmith/equalcount/blob/main/analyse_measures.py"><code>analyse_measures.py</code></a>.</p>
 <hr />
-<h2 id="appendix-b-measures">Appendix B. Measures</h2>
+<h2 id="appendix-b-the-transfer-step-by-step">Appendix B. The transfer, step by step</h2>
+<p>This is the calculation behind section 3.2, as coded in <a href="https://github.com/bjsmith/equalcount/blob/main/mc_overhang.py"><code>mc_overhang.py</code></a> (<code>proposed_system</code>) and, for 2026, <a href="https://github.com/bjsmith/equalcount/blob/main/model_2026.py"><code>model_2026.py</code></a>.</p>
+<p><strong>Inputs.</strong> Each party's raw party votes, and the number of electorates it won, <em>E</em>. For each party <em>P</em> that wins electorates, two counts from the split-vote tables, taken only from the electorates <em>P</em> won:</p>
+<ul>
+<li><strong>wasted votes</strong>, <em>w</em><sub>P</sub>: ballots with the electorate vote for <em>P</em>'s winning candidate and the party vote for a party below the threshold;</li>
+<li><strong>eligible split votes</strong>, <em>s</em><sub>P,q</sub>: ballots with the electorate vote for <em>P</em>'s winning candidate and the party vote for another qualifying party <em>q</em>. Their total over all <em>q</em> is <em>S</em><sub>P</sub>.</li>
+</ul>
+<p>Ballots behind losing candidates are never used.</p>
+<ol>
+<li><strong>Apply the threshold.</strong> A party qualifies with 5% of the party vote or one electorate, counted on raw votes. The list of qualifying parties is fixed before any vote moves.</li>
+<li><strong>Check for overhang.</strong> Allocate the House (<em>H</em> = 120, 121 or 141 seats) by Sainte-Laguë on raw votes. Party <em>P</em> overhangs if <em>E</em><sub>P</sub> is more than its entitlement. If no party does, that is the result.</li>
+<li>
+<p><strong>Adjust the votes.</strong> Using a share <em>u</em> of <em>P</em>'s wasted votes and a fraction <em>f</em> of its eligible split votes:</p>
+<ul>
+<li><em>P</em> gains <em>u</em> × <em>w</em><sub>P</sub> + <em>f</em> × <em>S</em><sub>P</sub>;</li>
+<li>each other qualifying party <em>q</em> loses <em>f</em> × <em>s</em><sub>P,q</sub>.</li>
+</ul>
+<p><em>f</em> stays at 0 until <em>u</em> reaches 1, so wasted votes, which cost no other party anything, are used first. Every eligible ballot gives up the same fraction of its party vote, so each party loses in proportion to how many of its voters split this way.</p>
+</li>
+<li>
+<p><strong>Find the smallest transfer that covers the overhang.</strong> <em>P</em> is covered when its Sainte-Laguë entitlement on the adjusted votes reaches <em>E</em><sub>P</sub>. Raise <em>u</em> from 0 to 1, then <em>f</em> from 0 to 1, and stop at the smallest value that covers it (found by bisection). Each vote moved raises <em>P</em> and lowers a rival at the same time, so there is no number of votes to aim for that can be set in advance: working out a target with the rivals' votes held fixed, then also taking the votes off them, would move more than needed. The explainer gives the same answer in closed form, as the point at which <em>P</em>'s quotient overtakes each rival quotient (<a href="../report/transfer-explainer.html"><code>overhang-transfer-explainer.md</code></a>).</p>
+</li>
+<li><strong>More than one overhanging party.</strong> One party's transfer changes the votes of the parties another is competing with, so the transfers are solved one party at a time and repeated until none changes. While a party is being solved, any other party that cannot be covered keeps its electorates and the rest share the remaining seats.</li>
+<li><strong>If the overhang can't be covered.</strong> If <em>u</em> = 1 and <em>f</em> = 1 still leave <em>P</em> short, all of its wasted and eligible split votes are moved and <em>P</em> keeps its electorates. In the version used in the main text the House grows by the remainder, as now. In the "absorbed" version the remainder comes out of the other parties' seats within <em>H</em>, as the Independent Electoral Review recommended.</li>
+<li><strong>Allocate.</strong> Allocate <em>H</em> seats by Sainte-Laguë on the adjusted votes. Each party gets the larger of that and its electorates.</li>
+</ol>
+<p><strong>Worked example: 2026</strong> (official count, split votes estimated). At 120 seats National's 40 electorates were 6 more than its entitlement of 34. All 3,073 wasted votes behind its winners were used (<em>u</em> = 1), which was not enough. The overhang was covered at <em>f</em> = 0.455 of its 288,861 eligible split votes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Party vote on the split ballot</th>
+<th>Eligible split votes</th>
+<th>Counted for National (× 0.455)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACT</td>
+<td>165,528</td>
+<td>75,237</td>
+</tr>
+<tr>
+<td>NZ First</td>
+<td>67,396</td>
+<td>30,633</td>
+</tr>
+<tr>
+<td>Opportunity</td>
+<td>23,374</td>
+<td>10,624</td>
+</tr>
+<tr>
+<td>Labour</td>
+<td>21,709</td>
+<td>9,867</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>10,623</td>
+<td>4,828</td>
+</tr>
+<tr>
+<td>Te Pāti Māori</td>
+<td>231</td>
+<td>105</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>288,861</strong></td>
+<td><strong>131,295</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With the wasted votes, 134,368 votes' worth was counted for National (rows differ from the total by rounding). Te Pāti Māori won 5 electorates on an entitlement of 1. Moving every ballot behind its winners (<em>u</em> = 1, <em>f</em> = 1: 1,010 wasted votes and 72,385 split votes, mostly Green and Labour) still left it one seat short, so the House is 121.</p>
+<hr />
+<h2 id="appendix-c-measures">Appendix C. Measures</h2>
 <p><strong>Headline measures</strong> (lower is better on every one). Blocs are left and right, with centrists counted with their likely ally and Opportunity with the left; votes for parties below the threshold count towards their bloc's total.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -777,7 +852,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 </ul>
 <p>How the measures were chosen is set out in <a href="https://github.com/bjsmith/equalcount/blob/main/measures_deliberations_combined.md"><code>measures_deliberations_combined.md</code></a>.</p>
 <hr />
-<h2 id="appendix-c-glossary">Appendix C. Glossary</h2>
+<h2 id="appendix-d-glossary">Appendix D. Glossary</h2>
 <p id="gloss-mmp"><strong>MMP (mixed-member proportional).</strong> New Zealand's electoral system since 1996. Each voter casts a party vote and an electorate vote. Party votes decide each party's share of the seats; electorate votes elect local MPs, who count towards their party's share. List MPs fill the rest.</p>
 <p id="gloss-overhang"><strong>Overhang.</strong> When a party wins more electorates than its party vote entitles it to. Under current law the party keeps the extra seats and the House grows to fit them, so other parties keep their full share.</p>
 <p id="gloss-lopsided"><strong>Lopsided overhang.</strong> When one bloc's overhang is larger than the other's under current rules, so the overhangs don't cancel out. Measured here as the difference, in seats, between the two blocs' overhangs.</p>
@@ -795,7 +870,7 @@ td.q4 { background: rgba(215, 55, 45, .24); }
 <p id="gloss-fixed"><strong>Fixed ballots.</strong> Tests in which voters cast the same ballots whatever the rules: the real elections from 2005 to 2026, and Experiments 1 and 2. They show what each rule does to a given set of votes, but not how voters would respond to it.</p>
 <p id="gloss-paradox"><strong>Monotonicity paradox.</strong> A party gains party votes and ends up with fewer seats. It can happen under the transfer because extra votes can change how much overhang has to be covered.</p>
 <hr />
-<h2 id="appendix-d-sources">Appendix D. Sources</h2>
+<h2 id="appendix-e-sources">Appendix E. Sources</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
