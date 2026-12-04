@@ -12,7 +12,7 @@
 - Normally your party vote fills it. Your electorate vote fills it only if the MP you elected has no party votes behind their seat, which is what an **overhang seat** is.
 - Want to be sure your share goes to one party? Tick that party twice.
 - Today, a split ballot that elects an overhang MP counts twice: once for the MP and again, in full, for another party. Groups of parties can use this deliberately to win more seats than their combined party vote earns.
-- The proposal keeps every electorate MP and keeps Parliament at 120. It counts only as many split ballots as needed towards the electorate MP's party, and uses party votes that would otherwise be wasted first.
+- The proposal keeps every electorate MP and, whenever there are enough split ballots to cover the overhang, keeps Parliament at its normal size. It counts only as many split ballots as needed towards the electorate MP's party, and uses party votes that would otherwise be wasted first.
 - **It's fair between blocs.** Each group of parties ends up with about its combined share of the party vote.
 - **It changes the incentives.** Splitting your vote no longer wins your side extra seats, so parties stop asking for it. If that works, the rule will rarely be needed.
 
@@ -35,7 +35,7 @@ An overhang happens when a party wins **more electorates than its party vote ent
 
 For example, if a party's party vote gives it 37 seats but it wins 40 electorates, it has 3 overhang seats.
 
-Under current law, the party keeps all 40 electorate seats and the other parties keep their full share. Parliament grows to fit everyone in. In 2023, overhang seats took Parliament to 123 seats.
+Under current law, the party keeps all 40 electorate seats and the other parties keep their full share. Parliament grows to fit everyone in. In 2023, overhang seats took Parliament to 122 seats (123 after the Port Waikato by-election).
 
 ---
 
@@ -78,7 +78,7 @@ Nobody's vote is thrown away. The question is only *which* of your two choices f
 
 ## The proposal
 
-When a party would have an overhang, a share of the split ballots that helped cause it fill their voters' share of Parliament through the **electorate vote** rather than the party vote. In practice, these ballots are counted **as if the party vote followed the electorate vote**. Only as many as are needed are counted this way, and the size of Parliament stays the same.
+The full report calls this proposal the **Overhang Transfer**. When a party would have an overhang, a share of the split ballots that helped cause it fill their voters' share of Parliament through the **electorate vote** rather than the party vote. In practice, these ballots are counted **as if the party vote followed the electorate vote**. Only as many as are needed are counted this way, and Parliament stays at its normal size. If there aren't enough of these ballots to cover the overhang, what's left over is handled as it is today.
 
 ### How it works, step by step
 
@@ -106,11 +106,12 @@ The same small fraction (called *f*) of each of these party votes is transferred
 
 Because every eligible ballot gives up the same fraction, each party loses votes in proportion to how many of its voters split this way. Parties whose voters rarely split this way lose very little.
 
-**Optional safeguard: cap the loss**
-No party can lose more than one seat through transfers. If an overhang remains after the cap is reached, the remaining overhang is handled by giving other parties fewer list seats, as the Independent Electoral Review recommended. (See [Concerns about small parties](#concerns-about-small-parties).)
+If even moving all of these votes (*f* = 1) isn't enough, the overhanging party keeps its electorate seats and Parliament grows by the seats still uncovered, just as it does today.
 
 **Step 5: Allocate seats**
-Allocate the 120 seats using Sainte-Laguë with the adjusted party votes. The overhanging party's entitlement now matches its electorate seats, and every other party's share is proportional.
+Allocate the seats (120 today) using Sainte-Laguë with the adjusted party votes. Each party gets its entitlement or its electorate seats, whichever is larger. When the overhang is covered, the overhanging party's entitlement now matches its electorate seats, and every other party's share is proportional.
+
+The full report sets out the same calculation in technical terms ([Appendix B](overall_report.md#appendix-b-the-transfer-step-by-step)).
 
 ---
 
@@ -223,11 +224,11 @@ Once the overhang is covered, every party's seats are proportional to its counte
 |---|---|---|---|
 | **2023:** Labour, Green, Te Pāti Māori | 44.1% (52.9 of 120) | 55 of 122 (45.1%) | 53 of 120 (44.2%) |
 | **2023:** National, ACT, NZ First | 55.9% (67.1 of 120) | 67 of 122 (54.9%) | 67 of 120 (55.8%) |
-| **2026\*:** Labour, Green, Te Pāti Māori | 45.0% (54.0 of 120) | 58 of 130 (44.6%) | 54 of 120 (45.0%) |
-| **2026\*:** National, ACT, NZ First | 48.9% (58.7 of 120) | 65 of 130 (50.0%) | 59 of 120 (49.2%) |
-| **2026\*:** Opportunity | 6.1% (7.3 of 120) | 7 of 130 (5.4%) | 7 of 120 (5.8%) |
+| **2026\*:** Labour, Green, Te Pāti Māori | 45.0% (54.4 of 121) | 58 of 130 (44.6%) | 54 of 121 (44.6%) |
+| **2026\*:** National, ACT, NZ First | 48.9% (59.2 of 121) | 65 of 130 (50.0%) | 60 of 121 (49.6%) |
+| **2026\*:** Opportunity | 6.1% (7.4 of 121) | 7 of 130 (5.4%) | 7 of 121 (5.8%) |
 
-*\*2026 uses the official count, with split votes estimated from 2023 patterns.*
+*\*2026 uses the official count, with split votes estimated from 2023 patterns. Parliament has 121 seats under the proposal because Te Pāti Māori's overhang can't be fully covered (see below).*
 
 The rule works on parties, not blocs. Nobody has to define which parties are allies. Fairness between blocs is a result of the rule, not a separate step in it.
 
@@ -235,14 +236,14 @@ The rule works on parties, not blocs. Nobody has to define which parties are all
 
 The bloc result is close, but not perfect, for four reasons:
 
-- **Some splitters cross blocs.** A Labour voter who ticks a popular local National MP gets counted the same way as an ACT voter who does. Those ballots move votes **into** the overhanging party's group. In the 2026 estimate, about 25,000 Labour, Green and Opportunity votes would move to National. That's part of why the right gets 59 seats, not 58.7. That seems fair: those voters did choose a National MP.
+- **Some splitters cross blocs.** A Labour voter who ticks a popular local National MP gets counted the same way as an ACT voter who does. Those ballots move votes **into** the overhanging party's group. In the 2026 estimate, about 25,000 Labour, Green and Opportunity votes would move to National. That's part of why the right gets 60 seats, not 59.2. That seems fair: those voters did choose a National MP.
 - **Wasted votes join the group.** Party votes for parties that didn't qualify are used first, and they go to the overhanging party's group. Today they count for nobody.
 - **Rounding.** Sainte-Laguë works in whole seats, so each group can be up to about half a seat off.
-- **Very large overhangs.** If there aren't enough split votes to cover the overhang, the remainder is handled by the review's rule, which takes seats from every other party. This happens in the 2026 estimate for Te Pāti Māori, whose party vote was very small compared with its five electorates.
+- **Very large overhangs.** If there aren't enough split votes to cover the overhang, the party keeps its electorate seats and Parliament grows by the remainder, as it does today. This happens in the 2026 estimate for Te Pāti Māori, whose party vote was very small compared with its five electorates. Even counting every split ballot behind its winners leaves it one seat short, so Parliament has 121 seats.
 
 ### What changes inside a bloc
 
-The proposal keeps each group's total about right, but it changes the **split within** the group. In the 2026 estimate, National keeps 40 seats while ACT drops from 13 to 9 and NZ First from 12 to 10. In 2023, Labour and the Greens each lose a seat while Te Pāti Māori keeps 6.
+The proposal keeps each group's total about right, but it changes the **split within** the group. In the 2026 estimate, National keeps 40 seats while ACT drops from 13 to 10 and NZ First from 12 to 10. In 2023, Labour and the Greens each lose a seat while Te Pāti Māori keeps 6.
 
 This is the point of the rule. ACT's 13 seats under current law include the share of ACT voters who had already filled their share of Parliament by electing a National MP. Under the proposal, each of those voters counts once.
 
@@ -331,7 +332,7 @@ In the example, Party A needed to overtake **5** rival quotients. The fifth catc
 The proposal:
 
 - keeps every electorate MP
-- keeps Parliament at a fixed size
+- keeps Parliament at its normal size whenever there are enough split votes to cover the overhang
 - treats every eligible ballot the same way
 - gives the same result on a recount
 - removes the reason to split votes strategically, because the group no longer gains seats by doing it.
@@ -342,18 +343,18 @@ If voters know that splitting won't increase their group's seats, most will stop
 
 ## Alternatives worth considering
 
-### Option 1: Partial wasted-vote transfer (as above)
+### Wasted votes only when needed (as above)
 
 Wasted votes are used first, but **only as many as needed** to cover the overhang. This still needs the catch-up calculation, but keeps the change narrow: it only applies when there's an overhang.
 
-### Option 2: All wasted party votes follow the electorate vote
+### The Backup Vote: all wasted party votes follow the electorate vote
 
-A simpler, broader rule: whenever a party vote goes to a party that doesn't qualify for seats, it's counted for the party of the voter's electorate candidate instead (if that party qualifies).
+A simpler, broader rule, which the full report calls the **Backup Vote**: at every election, whenever a party vote goes to a party that doesn't qualify for seats, it's counted for the party of the voter's electorate candidate instead (if that party qualifies).
 
 - **Benefit:** No calculation needed for this step. Fewer votes are wasted at every election, not just when there's an overhang.
 - **Drawback:** It's a bigger change to how votes are counted. It's similar to the "spare vote" idea, which the Independent Electoral Review discussed in its 2023 report.
 
-Under either option, Step 4 still applies if an overhang remains.
+Either way, Step 4 still applies if an overhang remains.
 
 ---
 
@@ -387,9 +388,9 @@ In the [worked example](#worked-example), Party D, a small party whose voters ra
 
 ### Safeguards that could help
 
-**Cap the loss.** No party loses more than one seat through transfers. Anything left over is handled the way the review recommended. This still removes most of the reward for strategic splitting, while making sure no small party can be badly hurt by an overhang it didn't plan.
+**More list seats.** The full report pairs the transfer with a larger Parliament of 141 seats: 71 electorates and 70 list seats. A party winning 40 electorates would then need about 28% of the vote to cover them, against about 33% with 50 list seats. That makes unplanned overhangs by large parties rarer, so transfers would mostly apply when voters split on purpose.
 
-**Fix the ratio of electorate seats to list seats.** The review recommended keeping electorate seats at 60% of Parliament. That would make unplanned overhangs by large parties very rare, so transfers would mostly apply when voters split on purpose.
+**Cap the loss.** No party loses more than one seat through transfers, and anything left over is handled like an overhang that can't be covered. This would still remove most of the reward for strategic splitting, while making sure no small party can be badly hurt by an overhang it didn't plan. It is an idea for discussion only: it isn't part of the rule tested in the full report, and none of the report's results include it.
 
 **An exemption that wouldn't work:** excusing voters whose party didn't stand a candidate in their electorate. Allied parties could simply withdraw their candidates to avoid the rule.
 

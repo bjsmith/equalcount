@@ -329,8 +329,8 @@ Ballots behind losing candidates are never used.
 
     *f* stays at 0 until *u* reaches 1, so wasted votes, which cost no other party anything, are used first. Every eligible ballot gives up the same fraction of its party vote, so each party loses in proportion to how many of its voters split this way.
 
-4. **Find the smallest transfer that covers the overhang.** *P* is covered when its Sainte-Laguë entitlement on the adjusted votes reaches *E*<sub>P</sub>. Raise *u* from 0 to 1, then *f* from 0 to 1, and stop at the smallest value that covers it (found by bisection). Each vote moved raises *P* and lowers a rival at the same time, so there is no number of votes to aim for that can be set in advance: working out a target with the rivals' votes held fixed, then also taking the votes off them, would move more than needed. The explainer gives the same answer in closed form, as the point at which *P*'s quotient overtakes each rival quotient (`overhang-transfer-explainer.md`).
-5. **More than one overhanging party.** One party's transfer changes the votes of the parties another is competing with, so the transfers are solved one party at a time and repeated until none changes. While a party is being solved, any other party that cannot be covered keeps its electorates and the rest share the remaining seats.
+4. **Find the smallest transfer that covers the overhang.** *P* is covered when its Sainte-Laguë entitlement on the adjusted votes reaches *E*<sub>P</sub>. Raise *u* from 0 to 1, then *f* from 0 to 1, and stop at the smallest value that covers it. This can be found by bisection, or directly with the closed-form catch-up formula in "Doing the calculation on paper" (`overhang-transfer-explainer.md`); both give the same answer. It can't be found while holding the other parties' votes fixed, because every vote moved is also taken from a rival: in 2026 that would have meant about 217,000 votes for National, where the transfer moves about 134,000.
+5. **More than one overhanging party.** Each party's ballots are separate, but their transfers take votes from the same rival parties, and every party is ranked in one Sainte-Laguë allocation, so one party's transfer changes how much another needs. Each party's *f*, by bisection or the closed form, is therefore found with the other transfers as they stand, one party at a time, repeating until none changes. While a party is being solved, any other party that cannot be covered keeps its electorates and the rest share the remaining seats. In 2026 this matters: National's *f* is 0.56 without Te Pāti Māori's transfer and 0.45 with it, mainly because that transfer takes Green and Labour votes.
 6. **If the overhang can't be covered.** If *u* = 1 and *f* = 1 still leave *P* short, all of its wasted and eligible split votes are moved and *P* keeps its electorates. In the version used in the main text the House grows by the remainder, as now. In the "absorbed" version the remainder comes out of the other parties' seats within *H*, as the Independent Electoral Review recommended.
 7. **Allocate.** Allocate *H* seats by Sainte-Laguë on the adjusted votes. Each party gets the larger of that and its electorates.
 
@@ -448,7 +448,7 @@ How the measures were chosen is set out in `measures_deliberations_combined.md`.
 
 | Source | Contents |
 |---|---|
-| `overhang-transfer-explainer.md` | Plain-language explainer of the transfer, with 2023 and 2026 worked examples |
+| `overhang-transfer-explainer.md` | Plain-language explainer of the transfer, with a made-up worked example, 2023 in full and 2026 in summary |
 | `experiment1_report.md`, `report_experiment2.md`, `report_experiment3.md` | The three experiments in full |
 | [Prior art](literature_prior_art.md) | Germany's independents rule, vote linkage, the 2012 and 2023 reviews, the 2026 debate |
 | `runs/summary_measures.md` | Every measure, for every system and experiment, from the stored raw results |
