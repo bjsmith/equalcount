@@ -68,6 +68,8 @@ tfoot td{font-weight:700;background:var(--soft)}
 .step{display:inline-block;font:700 14px var(--display);color:var(--accent);margin-right:6px}
 .note{font-size:15px;color:var(--muted)}
 .sub{font-size:13px;color:var(--muted)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:0 12px}.calc .eq{margin:6px 0}
+ul{max-width:70ch;padding-left:1.2em}li{margin:6px 0}
 .eq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;line-height:1.9;font-variant-numeric:tabular-nums;overflow-x:auto}
 .eq div{white-space:nowrap}.eq .c{color:var(--muted);font-size:15px;white-space:normal}
 h4{font:700 17px/1.3 var(--display);margin:26px 0 4px}
@@ -250,6 +252,7 @@ ${T(["Party vote (below threshold)", "Ballots moved"], Object.entries(D.wasted_b
 const sb = Object.entries(D.split_by);
 const ft = D.f_tie, fq = n => n.toLocaleString("en-NZ", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
+const v = (x, sub) => `<i>${x}</i>${sub ? `<sub>${sub}</sub>` : ""}`;
 const ordS = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ({1: "st", 2: "nd", 3: "rd"}[n % 10] || "th"));
 const E6 = ordS(ft.E);
 const S5 = `<h3><span class="step">Step 5</span>Move the same share f of every split ballot's party vote</h3>
@@ -266,22 +269,78 @@ ${T(["Try", "Range", "Middle f", `TPM ÷ ${ft.DT}`, "The bar", "TPM seats"], D.b
 <p>After ${D.bisection.length} tries the range is under 0.0001 percentage points wide, and <i>f</i> = ${pct(f, 4)} to that precision. The code carries on to 60 tries. Bisection needs no knowledge of which quotient is the bar, and the bar does change along the way: at 50% it is ${esc(D.bisection[0].bar_party)}'s ${ordS(D.bisection[0].bar_seat_no)} seat, and near the answer it is ${esc(ft.party)}'s ${ordS(ft.k)}.</p>
 
 <h4>How f is found (2): closed form</h4>
-<p><b>Crossing points.</b> Take any quotient of another party, say party <i>p</i>'s <i>k</i>th: (<i>V<sub>p</sub></i> − <i>s<sub>p</sub></i> <i>f</i>) ÷ (2<i>k</i> − 1), where <i>V<sub>p</sub></i> is its votes and <i>s<sub>p</sub></i> its split ballots. It falls as <i>f</i> rises, while Te Pāti Māori's ${E6} quotient, (${f0(ft.VTW)} + ${f0(S)} <i>f</i>) ÷ ${ft.DT}, rises. So there is exactly one <i>f</i> where they are equal, its <b>crossing point</b>. Setting them equal and solving gives:</p>
-<div class="eq"><div><i>f<sub>p,k</sub></i> = (${ft.DT} × <i>V<sub>p</sub></i> − (2<i>k</i> − 1) × ${f0(ft.VTW)}) ÷ ((2<i>k</i> − 1) × ${f0(S)} + ${ft.DT} × <i>s<sub>p</sub></i>)</div></div>
-<p>Below its crossing point that quotient is bigger than Te Pāti Māori's; above it, smaller.</p>
-<p><b>Counting.</b> Te Pāti Māori needs ${ft.E} of the ${D.H} seats, so at most ${D.H - ft.E} of the other parties' quotients may stay above its ${E6} quotient (its own first ${ft.E - 1} always do). A quotient stays above while <i>f</i> is below its crossing point. So rank every crossing point from highest to lowest: <i>f</i> has to reach the <b>${ordS(D.crossing.rank)}</b> one. Here are the ranks around it:</p>
-${T(["Rank", "Quotient", "Divisor", "Crossing point"], D.crossing.window.map(w => { const b = w.rank === D.crossing.rank; const B = x => b ? `<b>${x}</b>` : x; return [B(String(w.rank)), B(`${esc(w.party)}'s ${ordS(w.k)} seat`), B(String(w.Dk)), B(pct(w.f, 4))]; }), null, "stack")}
-<p>The ${D.crossing.rank - 1} quotients ranked above it are the seats the other parties keep: ${Object.entries(D.crossing.kept).map(([p, n]) => `${esc(p)} ${n}`).join(", ")}. ${f0(D.crossing.above_1)} of them have crossing points above 100%, so Te Pāti Māori could not pass them even if every split ballot moved. The ${ordS(D.crossing.rank)} is ${esc(ft.party)}'s ${ordS(ft.k)} seat. Its crossing point, worked out in full:</p>
+<p>Bisection finds <i>f</i> by trial and error. It can also be calculated directly. This takes a few steps: first the symbols, then a formula for the point where Te Pāti Māori's quotient overtakes another party's, then a rule for which of those points is <i>f</i>, then the numbers.</p>
+
+<p><b>(a) The symbols.</b></p>
+${T(["Symbol", "Meaning", "Value"], [
+  [`${v("H")}`, "Seats in the House", String(D.H)],
+  [`${v("E")}`, "Electorates Te Pāti Māori won: the number of seats it must reach", String(ft.E)],
+  [`${v("D", "T")} = 2${v("E")} − 1`, `Divisor for Te Pāti Māori's ${E6} quotient`, `2 × ${ft.E} − 1 = ${ft.DT}`],
+  [`${v("V", "T")}`, "Te Pāti Māori's party votes", f0(ft.VT)],
+  [`${v("W")}`, "Wasted votes moved to it in step 4", f0(ft.W)],
+  [`${v("A")} = ${v("V", "T")} + ${v("W")}`, "Its votes before any split ballot moves", `${f0(ft.VT)} + ${f0(ft.W)} = ${f0(ft.VTW)}`],
+  [`${v("S")}`, "All split ballots (category 2)", f0(S)],
+  [`${v("f")}`, "The share of every split ballot that moves", "to be found"],
+  [`${v("p")}`, "One of the other qualifying parties", "National, Labour, Green, ACT or NZ First"],
+  [`${v("V", "p")}`, "Party <i>p</i>'s party votes", "below"],
+  [`${v("s", "p")}`, "Party <i>p</i>'s split ballots (it loses <i>f</i> × this many)", "below"],
+  [`${v("k")}`, "A seat number of party <i>p</i>: its 1st, 2nd, … seat", ""],
+  [`${v("D", "k")} = 2${v("k")} − 1`, "Divisor for party <i>p</i>'s <i>k</i>th quotient", "e.g. 15th seat: 29"]], null, "stack")}
+${T(["Party p", "Party votes, Vₚ", "Split ballots, sₚ"], sb.map(([p, n]) => [esc(p), D.party_votes[p], n]).sort((a, b) => b[1] - a[1]), null, "stack")}
+
+<p><b>(b) The two quotients.</b> With a share <i>f</i> moved, Te Pāti Māori's ${E6} quotient and party <i>p</i>'s <i>k</i>th quotient are:</p>
 <div class="eq">
-<div>(${f0(ft.VTW)} + ${f0(S)} <i>f</i>) ÷ ${ft.DT} = (${f0(ft.Vp)} − ${f0(ft.sp)} <i>f</i>) ÷ ${ft.Dp}</div>
-<div class="c">Multiply both sides by ${ft.DT} × ${ft.Dp}:</div>
-<div>${ft.Dp} × (${f0(ft.VTW)} + ${f0(S)} <i>f</i>) = ${ft.DT} × (${f0(ft.Vp)} − ${f0(ft.sp)} <i>f</i>)</div>
-<div>${f0(ft.Dp * ft.VTW)} + ${f0(ft.Dp * S)} <i>f</i> = ${f0(ft.DT * ft.Vp)} − ${f0(ft.DT * ft.sp)} <i>f</i></div>
-<div class="c">Gather the <i>f</i> terms on one side:</div>
-<div>(${f0(ft.Dp * S)} + ${f0(ft.DT * ft.sp)}) <i>f</i> = ${f0(ft.DT * ft.Vp)} − ${f0(ft.Dp * ft.VTW)}</div>
-<div>${f0(ft.den)} <i>f</i> = ${f0(ft.num)}</div>
-<div><b><i>f</i> = ${f0(ft.num)} ÷ ${f0(ft.den)} = ${ft.f.toFixed(6)} = ${pct(ft.f, 4)}</b></div>
+<div>Te Pāti Māori: (${v("A")} + ${v("S")} ${v("f")}) ÷ ${v("D", "T")}</div>
+<div>Party <i>p</i>, seat <i>k</i>: (${v("V", "p")} − ${v("s", "p")} ${v("f")}) ÷ ${v("D", "k")}</div>
 </div>
+<p>The first rises as <i>f</i> rises; the second falls. So they are equal at exactly one value of <i>f</i>. Call it the <b>crossing point</b> ${v("f", "p,k")}. Below it, party <i>p</i>'s <i>k</i>th quotient is the bigger; above it, Te Pāti Māori's is.</p>
+
+<p><b>(c) The formula for a crossing point.</b> Set the two quotients equal and solve for <i>f</i>:</p>
+<div class="eq">
+<div>(${v("A")} + ${v("S")} ${v("f")}) ÷ ${v("D", "T")} = (${v("V", "p")} − ${v("s", "p")} ${v("f")}) ÷ ${v("D", "k")}</div>
+<div class="c">Multiply both sides by ${v("D", "T")} × ${v("D", "k")}:</div>
+<div>${v("D", "k")} (${v("A")} + ${v("S")} ${v("f")}) = ${v("D", "T")} (${v("V", "p")} − ${v("s", "p")} ${v("f")})</div>
+<div class="c">Multiply out the brackets:</div>
+<div>${v("D", "k")} ${v("A")} + ${v("D", "k")} ${v("S")} ${v("f")} = ${v("D", "T")} ${v("V", "p")} − ${v("D", "T")} ${v("s", "p")} ${v("f")}</div>
+<div class="c">Move the <i>f</i> terms to the left and the rest to the right:</div>
+<div>${v("D", "k")} ${v("S")} ${v("f")} + ${v("D", "T")} ${v("s", "p")} ${v("f")} = ${v("D", "T")} ${v("V", "p")} − ${v("D", "k")} ${v("A")}</div>
+<div class="c">Take out <i>f</i> as a common factor, then divide:</div>
+<div>(${v("D", "k")} ${v("S")} + ${v("D", "T")} ${v("s", "p")}) ${v("f")} = ${v("D", "T")} ${v("V", "p")} − ${v("D", "k")} ${v("A")}</div>
+<div><b>${v("f", "p,k")} = (${v("D", "T")} ${v("V", "p")} − ${v("D", "k")} ${v("A")}) ÷ (${v("D", "k")} ${v("S")} + ${v("D", "T")} ${v("s", "p")})</b></div>
+<div class="c">Put in the values that are the same for every party (${v("D", "T")} = ${ft.DT}, ${v("A")} = ${f0(ft.VTW)}, ${v("S")} = ${f0(S)}):</div>
+<div><b>${v("f", "p,k")} = (${ft.DT} × ${v("V", "p")} − ${v("D", "k")} × ${f0(ft.VTW)}) ÷ (${v("D", "k")} × ${f0(S)} + ${ft.DT} × ${v("s", "p")})</b></div>
+</div>
+
+<p><b>(d) Which crossing point is f?</b> The formula gives one crossing point for every seat of every other party: ${D.crossing.n_quotients / 5} seats × 5 parties = ${f0(D.crossing.n_quotients)} crossing points. So yes, it is used many times, and only one of the results is <i>f</i>. To see which:</p>
+<ul>
+<li>Te Pāti Māori needs ${ft.E} of the ${D.H} seats, which leaves ${D.H - ft.E} for the other parties. Its own first ${ft.E - 1} quotients are always bigger than its ${E6}, so they don't get in the way.</li>
+<li>So its ${E6} quotient wins a seat when no more than ${D.H - ft.E} of the other parties' quotients are bigger than it.</li>
+<li>A quotient is bigger than Te Pāti Māori's while <i>f</i> is below its crossing point.</li>
+<li>So rank all ${f0(D.crossing.n_quotients)} crossing points from highest to lowest. While <i>f</i> is below the ${ordS(D.crossing.rank)}-highest, at least ${D.crossing.rank} quotients are still bigger. Once <i>f</i> reaches it, only ${D.crossing.rank - 1} are. <b><i>f</i> is the ${ordS(D.crossing.rank)}-highest crossing point.</b></li>
+</ul>
+
+<p><b>(e) A short cut.</b> For any one party, the crossing points get smaller as <i>k</i> goes up: a bigger divisor ${v("D", "k")} makes the top of the formula smaller and the bottom bigger. So each party's crossing points form a falling list, and only the two either side of the answer matter: the last seat whose crossing point is above it (which the party keeps) and the first whose crossing point is below it (which it would lose). As a starting guess, take the seats each party ends up with (they are shown in Step 6); (g) then checks that the guess is right. That means applying the formula ${D.crossing.boundary.length} times, two for each party:</p>
+
+<p><b>(f) The calculations.</b></p>
+<div class="calc">${D.crossing.boundary.map(b => `<div class="eq">
+<div><b>${esc(b.party)}, seat ${b.k}</b> <span class="c">(${b.kept ? "last seat it keeps" : "first seat it would lose"})</span></div>
+<div>${v("V", "p")} = ${f0(b.Vp)}, ${v("s", "p")} = ${f0(b.sp)}, ${v("D", "k")} = 2 × ${b.k} − 1 = ${b.Dk}</div>
+<div>Top: ${ft.DT} × ${f0(b.Vp)} − ${b.Dk} × ${f0(ft.VTW)}</div>
+<div>&nbsp;&nbsp;= ${f0(b.DTVp)} − ${f0(b.DkA)} = ${f0(b.num)}</div>
+<div>Bottom: ${b.Dk} × ${f0(S)} + ${ft.DT} × ${f0(b.sp)}</div>
+<div>&nbsp;&nbsp;= ${f0(b.DkS)} + ${f0(b.DTsp)} = ${f0(b.den)}</div>
+<div><b>${v("f", `${esc(b.party)},${b.k}`)} = ${f0(b.num)} ÷ ${f0(b.den)} = ${b.f.toFixed(6)} = ${pct(b.f, 4)}</b></div>
+</div>`).join("")}</div>
+
+<p><b>(g) Putting them together.</b></p>
+${T(["Party", "Seats kept", "Last seat kept: crossing point", "First seat lost: crossing point"], Object.values(D.crossing.boundary.reduce((o, b) => { (o[b.party] ||= [esc(b.party), String(b.n_p), "", ""])[b.kept ? 2 : 3] = `${ordS(b.k)}: ${pct(b.f, 4)}`; return o; }, {})), ["Total", String(D.crossing.rank - 1), "", ""], "stack")}
+<p>Two checks show that this is the right place:</p>
+<ul>
+<li>Every "last seat kept" crossing point is higher than every "first seat lost" one. The lowest kept is ${(() => { const k = D.crossing.boundary.filter(b => b.kept).sort((a, b) => a.f - b.f)[0]; return `${esc(k.party)}'s ${ordS(k.k)} at ${pct(k.f, 4)}`; })()}; the highest lost is ${esc(ft.party)}'s ${ordS(ft.k)} at ${pct(ft.f, 4)}. Because each party's list falls, all of its earlier seats are higher still, and all its later seats lower.</li>
+<li>So exactly ${D.crossing.rank - 1} crossing points (${Object.values(D.crossing.boundary.filter(b => b.kept)).map(b => b.n_p).join(" + ")}) are above ${pct(ft.f, 4)}, and the ${ordS(D.crossing.rank)}-highest is the highest of the "first seat lost" column: ${esc(ft.party)}'s ${ordS(ft.k)}.</li>
+</ul>
+<p>Some crossing points are above 100% (${esc(D.crossing.boundary.find(b => b.kept && b.f > 1)?.party ?? "")}${D.crossing.boundary.find(b => b.kept && b.f > 1) ? `'s ${ordS(D.crossing.boundary.find(b => b.kept && b.f > 1).k)} is ${pct(D.crossing.boundary.find(b => b.kept && b.f > 1).f, 2)}` : ""}). That just means Te Pāti Māori could not overtake that quotient even if every split ballot moved.</p>
+<div class="eq"><div><b>So <i>f</i> = ${v("f", `${esc(ft.party)},${ft.k}`)} = ${f0(ft.num)} ÷ ${f0(ft.den)} = ${ft.f.toFixed(6)} = ${pct(ft.f, 4)}</b></div></div>
 
 <h4>Check</h4>
 <p>Both methods give <b><i>f</i> = ${pct(f, 4)}</b>. At that value, Te Pāti Māori has ${f0(ft.VTW)} + ${pct(ft.f, 4)} × ${f0(S)} = ${f1(ft.VTW + ft.f * S)} votes, and ÷ ${ft.DT} = ${fq((ft.VTW + ft.f * S) / ft.DT)}. ${esc(ft.party)} has ${f0(ft.Vp)} − ${pct(ft.f, 4)} × ${f0(ft.sp)} = ${f1(ft.Vp - ft.f * ft.sp)}, and ÷ ${ft.Dp} = ${fq((ft.Vp - ft.f * ft.sp) / ft.Dp)}. The two are equal, so Te Pāti Māori's ${E6} quotient reaches the bar and takes seat ${D.H}. With <i>f</i> any lower, ${esc(ft.party)} keeps that seat and Te Pāti Māori has only ${D.tpm_seats_just_below_f}.</p>

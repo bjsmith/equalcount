@@ -283,7 +283,25 @@ def main():
     rank = H - E + 1
     f_closed = max(cross[rank - 1][0], 0.0)
     assert abs(f_closed - f) < 1e-9, (f_closed, f)
-    crossing = {"rank": rank, "above_1": sum(c[0] > 1 for c in cross),
+    # For the page: each party's crossing points fall as k rises, so its
+    # list crosses the answer once.  n_p = its quotients with crossing point
+    # above f (the seats it keeps); show k = n_p and n_p + 1 in full.
+    boundary = []
+    for p in sorted((p for p in qual if p != TPM), key=lambda p: -qv[p]):
+        n_p = sum(1 for c in cross if c[1] == S_(p) and c[0] > f_closed + 1e-12)
+        for k in (n_p, n_p + 1):
+            if k < 1:
+                continue
+            Dk = 2 * k - 1
+            sp_ = split_by.get(p, 0)
+            boundary.append({"party": S_(p), "n_p": n_p, "k": k, "Dk": Dk, "Vp": qv[p], "sp": sp_,
+                             "DTVp": DT * qv[p], "DkA": Dk * VTW, "num": DT * qv[p] - Dk * VTW,
+                             "DkS": Dk * S, "DTsp": DT * sp_, "den": Dk * S + DT * sp_,
+                             "f": (DT * qv[p] - Dk * VTW) / (Dk * S + DT * sp_), "kept": k == n_p})
+    assert sum(b["n_p"] for b in boundary if b["kept"]) == rank - 1
+    assert max(b["f"] for b in boundary if not b["kept"]) == f_closed
+    crossing = {"rank": rank, "above_1": sum(c[0] > 1 for c in cross), "boundary": boundary,
+                "n_quotients": len(cross),
                 "window": [{"rank": i + 1, "f": c[0], "party": c[1], "k": c[2], "Dk": c[3]}
                            for i, c in enumerate(cross) if rank - 6 <= i + 1 <= rank + 5],
                 "kept": {S_(p): sum(1 for c in cross[:rank - 1] if c[1] == S_(p)) for p in qual if p != TPM}}
