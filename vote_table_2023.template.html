@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every 2023 ballot in one table</title>
+<meta name="description" content="Every ballot in the 2023 New Zealand election as one table of party vote by candidate vote, with MMP-120 and MMP-T-120 worked through on it. Download as CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a worked example for a careful reader, same house style as the overhang report
+   IDEA a returning officer's tally sheet: every ballot has one row, and the sums are shown
+   PICTURE the 2023 Te Pāti Māori overhang as two bars: who elected its six MPs, and what MMP-T moves
+   COLOUR report paper and ink, report blue for moved votes, one ochre for wasted votes
+   TYPE Archivo display + Source Sans 3
+   LAYOUT title and key figures, the picture full width, then the table, then the working step by step */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F5F4,#0E1412);--card:light-dark(#fff,#161E1B);--ink:light-dark(#121A17,#E7EEEA);--muted:light-dark(#5A6862,#97A69F);
+--line:light-dark(#D3DCD8,#2A3531);--accent:light-dark(#0B57A4,#7FB2EE);--soft:light-dark(#E6ECE9,#1F2925);
+--c1:light-dark(#1d3b33,#cfe3da);--c2:light-dark(#0B57A4,#7FB2EE);--c3:light-dark(#b8790b,#e6b95a);--c4:light-dark(#9aa5a0,#55625d);
+--display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,56px) max(16px,4vw)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800;max-width:20ch}
+h2{font-size:28px;margin:56px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:34px 0 6px}
+p{max-width:70ch;margin:10px 0}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin-top:14px}
+a{color:var(--accent);text-underline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:28px 0 8px}
+.fg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fg b{display:block;font:800 clamp(24px,3vw,32px)/1.1 var(--display);white-space:nowrap}
+.fg span{font-size:14px;color:var(--muted)}
+.pic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.5vw,28px);margin-top:20px}
+.pic h3{margin:0 0 4px}
+.bar{display:flex;height:46px;border-radius:5px;overflow:hidden;margin:14px 0 6px}
+.bar div{height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.blabel{font-size:15px;font-weight:600;margin-top:18px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:16px 0 10px}
+label{font-size:14px;color:var(--muted);display:block}
+select,button,input{font:16px var(--body);color:var(--ink)}
+select{width:100%;min-height:44px;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+button{min-height:40px;padding:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:20px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sum{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;margin:12px 0 8px;padding:10px 14px;background:var(--soft);border-radius:6px}
+.sum b{font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:var(--accent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700;background:var(--soft)}
+.cat{display:inline-flex;align-items:baseline;gap:6px}
+.cat i{flex:none;width:10px;height:10px;border-radius:2px;display:inline-block}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.pager span{margin:0 6px}
+.step{display:inline-block;font:700 14px var(--display);color:var(--accent);margin-right:6px}
+.note{font-size:15px;color:var(--muted)}
+.sub{font-size:13px;color:var(--muted)}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;line-height:1.9;font-variant-numeric:tabular-nums;overflow-x:auto}
+.eq div{white-space:nowrap}.eq .c{color:var(--muted);font-size:15px;white-space:normal}
+h4{font:700 17px/1.3 var(--display);margin:26px 0 4px}
+.ok{color:light-dark(#1b6b3a,#7fd3a0);font-weight:700}
+mark{background:light-dark(#FFF4C2,#3A3410);color:inherit;padding:0 .15em}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 8px;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+/*NAV_CSS*/
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.dl a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none}
+.dl a.btn:hover{filter:brightness(1.1)}
+.dl span{font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!--NAV-->
+<h1 style="margin-top:28px">Every 2023 ballot in one table, and MMP-T worked through on it</h1>
+<p class="lede">Each row says: in this electorate, this many voters gave their party vote to one party and their candidate vote to a candidate of another (or the same) party. Below the table, the same rows are used to work out the result with 120 seats under current MMP (MMP-120) and under MMP-T (MMP-T-120), one step at a time.</p>
+<div class="figs" id="figs"></div>
+<div class="pic" id="pic"><p class="note">Loading the table…</p></div>
+
+<h2 id="table">The table</h2>
+<p>All <span id="nrows"></span> rows. Informal votes and ballots with no candidate vote have rows of their own, so the Votes column adds up to every ballot cast. Filter it, then read the totals in the grey bar. The <b>Category</b> column sorts each row by how it relates to the overhang, and the last column shows how many of its party votes MMP-T moves to Te Pāti Māori.</p>
+<div class="dl"><a class="btn" href="vote-table-2023.csv" download>Download the whole table (CSV)</a><span><!--CSVINFO--></span></div>
+<div class="controls">
+<div><label for="fE">Electorate</label><select id="fE"></select></div>
+<div><label for="fP">Party vote</label><select id="fP"></select></div>
+<div><label for="fC">Candidate vote</label><select id="fC"></select></div>
+<div><label for="fK">Category</label><select id="fK"></select></div>
+</div>
+<div class="presets" id="presets"></div>
+<div class="sum" id="sum"></div>
+<div class="tw"><table class="stack" id="tbl"><thead><tr>
+<th>Election</th><th class="s" data-s="e">Electorate</th><th class="s" data-s="pv">Party vote</th><th class="s" data-s="cv">Candidate vote</th><th class="s n" data-s="n">Votes ▾</th><th>Category</th><th class="s n" data-s="m">Moved to TPM</th>
+</tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pager"><button id="first">First</button><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button><button id="last">Last</button>
+<label for="ps" style="margin-left:auto">Rows per page</label><select id="ps" style="width:auto"><option>25</option><option selected>50</option><option>100</option></select>
+<button id="copy">Copy filtered rows as CSV</button></div>
+<p class="note" id="copied" aria-live="polite"></p>
+
+<h2 id="working">The working: MMP-120 and MMP-T-120</h2>
+<p>MMP-T changes nothing unless a party wins more electorates than its party vote covers. When it does, it counts some party votes from the ballots that elected that party's MPs for that party instead, just enough to cover its electorates, so the House stays at 120. Every number below is a sum over rows of the table above.</p>
+<div id="steps"></div>
+
+<h2 id="data">About the data</h2>
+<div id="about"></div>
+</div>
+<script>
+{
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f0 = n => Math.round(n).toLocaleString("en-NZ");
+const f1 = n => n.toLocaleString("en-NZ", {minimumFractionDigits:1, maximumFractionDigits:1});
+const pc = (a, b, d = 1) => (100 * a / b).toFixed(d) + "%";
+const TPM = "Te Pāti Māori";
+const CATC = ["--c1","--c2","--c3","--c4","--muted","--line","--soft"];
+const catName = i => D.CATS[i].replace(/^\d+ /, "");
+const catSw = i => `<i style="background:var(${CATC[i]});${i>=5?"outline:1px solid var(--muted);outline-offset:-1px":""}"></i>`;
+const rows = D.rows.map((r, i) => ({i, e:r[0], pv:r[1], cv:r[2], n:r[3], k:r[4], m:r[5]}));
+const ballots = rows.reduce((a, r) => a + r.n, 0);
+const f = D.f, W = D.W, S = D.S;
+const TPMseats = D.final[TPM];
+
+// ---------- key figures and picture ----------
+const c = D.categories, cv = k => c[D.CATS[k]] || 0;
+const tpmVoters = cv(0) + cv(1) + cv(2) + cv(3);
+const moved = W + f * S;
+$("figs").innerHTML = [
+  [f0(ballots), "ballots, all in the table"],
+  [`${D.wins[TPM]} vs ${D.entitlement[TPM]}`, "Te Pāti Māori: electorates won vs seats its party vote covers"],
+  [(100 * f).toFixed(1) + "%", "of its split ballots' party votes move (f)"],
+  [`${D.H}, not ${D.mmp_house}`, "House size under MMP-T-120, vs MMP-120"],
+].map(([b, s]) => `<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
+const seg = (w, col, t) => `<div title="${esc(t)}" style="width:${100 * w / tpmVoters}%;background:var(${col})"></div>`;
+$("pic").innerHTML = `<h3>The ${f0(tpmVoters)} voters who elected Te Pāti Māori's six MPs, and where their party votes go</h3>
+<p class="note">Only half of them gave the party their party vote too. Those other party votes are where the overhang comes from, and they are what MMP-T draws on.</p>
+<div class="blabel">MMP-120: party vote counted as cast</div>
+<div class="bar">${seg(cv(0),"--c1","TPM party vote")}${seg(cv(1),"--c2","another qualifying party")}${seg(cv(2),"--c3","party below the threshold")}${seg(cv(3),"--c4","informal")}</div>
+<div class="blabel">MMP-T-120: ${f0(moved)} more of these party votes count for Te Pāti Māori</div>
+<div class="bar">${seg(cv(0),"--c1","TPM party vote")}${seg(cv(2),"--c3","wasted vote, now TPM")}${seg(f*cv(1),"--c2","split, moved to TPM")}<div style="width:${100*(1-f)*cv(1)/tpmVoters}%;background:var(--soft)" title="split, stays with its party"></div>${seg(cv(3),"--c4","informal")}</div>
+<div class="keys">
+<span>${catSw(0)}TPM party vote ${f0(cv(0))}</span>
+<span>${catSw(1)}Another qualifying party ${f0(cv(1))} (${pc(f,1)} moved)</span>
+<span>${catSw(2)}Party below the threshold ${f0(cv(2))} (all moved)</span>
+<span>${catSw(3)}Informal ${f0(cv(3))}</span>
+<span><i style="background:var(--soft);outline:1px solid var(--line)"></i>Split vote that stays with its party ${f0((1-f)*cv(1))}</span></div>`;
+
+// ---------- table ----------
+let sortKey = "n", sortDir = -1, page = 0, view = rows;
+const fill = (id, list, all) => $(id).innerHTML = `<option value="">${all}</option>` + list.map((x, i) => `<option value="${i}">${esc(x)}</option>`).join("");
+fill("fE", D.E, "All electorates"); fill("fP", D.PV, "All parties"); fill("fC", D.CV, "All candidates"); fill("fK", D.CATS.map((x, i) => catName(i)), "All categories");
+$("nrows").textContent = f0(rows.length);
+const overE = Object.entries(D.winners).filter(([e, w]) => w.winner === TPM).map(([e]) => e);
+const PRE = [
+  ["All ballots", {}],
+  ["Te Pāti Māori's six electorates", {k: "ov"}],
+  ["Split ballots that move in part", {fK: 1}],
+  ["Wasted votes that move", {fK: 2}],
+  ["Party vote Te Pāti Māori", {fP: D.PV.indexOf(TPM)}],
+];
+$("presets").innerHTML = PRE.map(([t], i) => `<button data-p="${i}" aria-pressed="${i===0}">${t}</button>`).join("");
+let onlyOver = false;
+$("presets").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const p = PRE[+b.dataset.p][1];
+  for (const id of ["fE","fP","fC","fK"]) $(id).value = p[id] ?? "";
+  onlyOver = p.k === "ov";
+  for (const x of $("presets").children) x.setAttribute("aria-pressed", x === b);
+  page = 0; render();
+});
+for (const id of ["fE","fP","fC","fK"]) $(id).addEventListener("change", () => { onlyOver = false; for (const x of $("presets").children) x.setAttribute("aria-pressed", "false"); page = 0; render(); });
+$("ps").addEventListener("change", () => { page = 0; render(); });
+document.querySelectorAll("th.s").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.s; sortDir = sortKey === k ? -sortDir : (k === "n" || k === "m" ? -1 : 1); sortKey = k; page = 0; render();
+}));
+const go = p => () => { page = p(page); render(); };
+const pages = () => Math.max(1, Math.ceil(view.length / +$("ps").value));
+$("first").onclick = go(() => 0); $("prev").onclick = go(p => p - 1); $("next").onclick = go(p => p + 1); $("last").onclick = go(() => pages() - 1);
+const keyOf = {e: r => r.e, pv: r => D.PV[r.pv], cv: r => D.CV[r.cv], n: r => r.n, m: r => r.m};
+function render() {
+  const v = id => $(id).value === "" ? null : +$(id).value;
+  const fe = v("fE"), fp = v("fP"), fc = v("fC"), fk = v("fK");
+  const ov = new Set(overE.map(e => D.E.indexOf(e)));
+  view = rows.filter(r => (fe === null || r.e === fe) && (fp === null || r.pv === fp) && (fc === null || r.cv === fc) && (fk === null || r.k === fk) && (!onlyOver || ov.has(r.e)));
+  const kf = keyOf[sortKey];
+  view.sort((a, b) => { const x = kf(a), y = kf(b); return (x < y ? -1 : x > y ? 1 : b.n - a.n) * (x === y ? 1 : sortDir); });
+  document.querySelectorAll("th.s").forEach(th => th.textContent = th.textContent.replace(/ [▾▴]$/, "") + (th.dataset.s === sortKey ? (sortDir < 0 ? " ▾" : " ▴") : ""));
+  const ps = +$("ps").value; page = Math.min(Math.max(page, 0), pages() - 1);
+  const tot = view.reduce((a, r) => a + r.n, 0), mv = view.reduce((a, r) => a + r.m, 0);
+  $("sum").innerHTML = `<span><b>${f0(view.length)}</b> rows</span><span><b>${f0(tot)}</b> ballots (${pc(tot, ballots, 2)} of all)</span><span><b>${f0(mv)}</b> party votes move to Te Pāti Māori</span>`;
+  $("tb").innerHTML = view.slice(page * ps, page * ps + ps).map(r =>
+    `<tr><td data-l="Election">2023</td><td data-l="Electorate">${esc(D.E[r.e])}</td><td data-l="Party vote">${esc(D.PV[r.pv])}</td><td data-l="Candidate vote">${esc(D.CV[r.cv])}</td><td class="n" data-l="Votes">${f0(r.n)}</td><td data-l="Category"><span class="cat">${catSw(r.k)}${esc(catName(r.k))}</span></td><td class="n" data-l="Moved to TPM">${r.m ? f0(r.m) : "–"}</td></tr>`).join("")
+    || `<tr><td colspan="7">No rows match these filters.</td></tr>`;
+  $("pg").textContent = `Page ${page + 1} of ${pages()}`;
+  $("first").disabled = $("prev").disabled = page === 0; $("next").disabled = $("last").disabled = page >= pages() - 1;
+}
+$("copy").addEventListener("click", async () => {
+  const q = s => /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  const txt = ["Election,Electorate,Party vote,Candidate vote,Votes,Category,Moved to TPM"].concat(view.map(r => ["2023", D.E[r.e], D.PV[r.pv], D.CV[r.cv], r.n, catName(r.k), r.m].map(x => q(String(x))).join(","))).join("\n");
+  try { await navigator.clipboard.writeText(txt); $("copied").textContent = `Copied ${f0(view.length)} rows.`; }
+  catch (e) { $("copied").textContent = "Copying was blocked by the browser."; }
+});
+render();
+
+// ---------- working ----------
+const T = (head, body, foot, cls = "") => `<div class="tw"><table class="${cls}"><thead><tr>${head.map(h => `<th${/^[#\d]|votes|seats|Share|Moved|Stays|Quot|Margin|Seat|Change|Ballots/i.test(h) && !/^Party|^Electorate|^Category/.test(h) ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${r.map((x, i) => `<td data-l="${esc(head[i])}"${typeof x === "number" || /^[−+\d–]/.test(String(x).replace(/<[^>]+>/g, "")) ? ' class="n"' : ""}>${typeof x === "number" ? f0(x) : x}</td>`).join("")}</tr>`).join("")}</tbody>${foot ? `<tfoot><tr>${foot.map((x, i) => `<td data-l="${esc(head[i])}"${typeof x === "number" ? ' class="n"' : ""}>${typeof x === "number" ? f0(x) : x}</td>`).join("")}</tr></tfoot>` : ""}</table></div>`;
+const Q = D.qualifying, valid = D.valid_party_votes;
+const tpmV = D.party_votes[TPM];
+const cut = list => T(["Seat no.", "Quotient", "Party", "Party's seat"], list.map(([r, q, p, j]) => [r === D.H ? `<b>${r}</b>` : String(r), f1(q), r === D.H ? `<b>${esc(p)}</b>` : esc(p), String(j)]));
+const others = Object.entries(D.party_votes).filter(([p]) => !Q.includes(p));
+const S1 = `<h3><span class="step">Step 1</span>Count the party votes</h3>
+<p>Group the table by <b>Party vote</b> and add up the Votes column. Informal party votes (${f0(D.informal_party_votes)}) are left out, which leaves ${f0(valid)} valid party votes. These match the official totals exactly.</p>
+${T(["Party", "Party votes", "Share", "Electorates won", "Qualifies?"],
+  Object.entries(D.party_votes).map(([p, n]) => [esc(p), n, pc(n, valid, 2), Q.includes(p) ? String(D.wins[p]) : "0", Q.includes(p) ? (n / valid >= .05 ? "Yes, 5%" : "Yes, electorate") : "No"]),
+  ["Total", valid, "100.00%", String(Object.values(D.wins).reduce((a, b) => a + b, 0)), ""], "stack")}
+<p class="note">Electorates won: add up Votes by <b>Candidate vote</b> within each electorate; the largest total wins. Port Waikato's poll was cancelled after a candidate died; National won the by-election, and the seat is counted for National here. That makes no difference to anything below.</p>`;
+const S2 = `<h3><span class="step">Step 2</span>Share ${D.H} seats by party vote (Sainte-Laguë)</h3>
+<p>Only the ${Q.length} qualifying parties take part. Each party's votes are divided by 1, 3, 5, 7… and the ${D.H} largest quotients win seats. This is each party's <b>entitlement</b>.</p>
+${T(["Party", "Party votes", "Entitlement", "Electorates won", "Overhang"], Q.map(p => [esc(p), D.party_votes[p], String(D.entitlement[p]), String(D.wins[p]), D.wins[p] > D.entitlement[p] ? `<b>${D.wins[p] - D.entitlement[p]}</b>` : "–"]), ["Total", Q.reduce((a, p) => a + D.party_votes[p], 0), String(D.H), String(Q.reduce((a, p) => a + D.wins[p], 0)), ""], "stack")}
+<p>The seats either side of the cut-off. Te Pāti Māori's next quotient, for a fifth seat, is ${f0(tpmV)} ÷ 9 = ${f1(tpmV / 9)}, well short of the ${f1(D.cutoff_before.find(x => x[0] === D.H)[1])} that won seat ${D.H}.</p>
+${cut(D.cutoff_before)}
+<p><b>MMP-120</b>, the current rule, stops here. Te Pāti Māori keeps all ${D.wins[TPM]} electorates, everyone else keeps their entitlement, and the House grows to <b>${D.mmp_house}</b>: ${Q.map(p => `${esc(p)} ${D.mmp[p]}`).join(", ")}.</p>
+<p class="note"><b>Why ${D.mmp_house} and not 123?</b> Parliament had 122 seats after the 2023 election, as here. It grew to 123 only when National won the Port Waikato by-election, held after the seats had been shared out because a candidate died during the campaign. Here Port Waikato is counted as a National electorate, as if it had been decided on election day. That changes nothing: National's ${D.entitlement.National} seats already cover its ${D.wins.National} electorates. Like the report, this example leaves out the by-election's extra seat.</p>`;
+const tw = Object.entries(D.winners).filter(([e, w]) => w.winner === TPM);
+const ovRows = rows.filter(r => overE.includes(D.E[r.e]));
+const byE = overE.map(e => { const ei = D.E.indexOf(e); const a = Array(6).fill(0); ovRows.filter(r => r.e === ei).forEach(r => a[r.k] += r.n); return [esc(e), ...a]; });
+const S3 = `<h3><span class="step">Step 3</span>Find the overhang, and the ballots behind it</h3>
+<p>Te Pāti Māori won ${D.wins[TPM]} electorates but is entitled to ${D.entitlement[TPM]} seats, so it overhangs by ${D.wins[TPM] - D.entitlement[TPM]}. The overhang belongs to the party, not to any one seat: all six electorates are covered or uncovered together.</p>
+${T(["Electorate", "Te Pāti Māori candidate", "Runner-up", "Runner-up votes", "Margin"], tw.map(([e, w]) => [esc(e), w.votes, esc(w.runner_up), w.runner_up_votes, w.votes - w.runner_up_votes]), null, "stack")}
+<p>Filter the table to these six electorates (the button <b>Te Pāti Māori's six electorates</b> does this) and every ballot falls into exactly one of six categories. Everything else in the country is category 7.</p>
+${T(["Category", "Ballots", "Share of the six"], D.CATS.map((k, i) => [`<span class="cat">${catSw(i)}${i + 1}. ${esc(catName(i))}</span>`, c[k] || 0, i < 6 ? pc(c[k] || 0, ballots - cv(6)) : "–"]), ["All ballots", ballots, ""], "stack")}
+<p>By electorate:</p>
+${T(["Electorate", "1 Straight", "2 Split", "3 Wasted", "4 Informal", "5 TPM party only", "6 Neither"], byE, ["Total", ...[0,1,2,3,4,5].map(k => cv(k))])}`;
+const after = D.cutoff_after_wasted;
+const S4 = `<h3><span class="step">Step 4</span>Move the wasted party votes first</h3>
+<p>Category 3 is ballots that elected a Te Pāti Māori MP but gave their party vote to a party below the threshold. Those party votes elect nobody, so they move first, before any other party loses a vote. There are ${f0(W)}:</p>
+${T(["Party vote (below threshold)", "Ballots moved"], Object.entries(D.wasted_by).map(([p, n]) => [esc(p), n]), ["Total", W])}
+<p>Te Pāti Māori now has ${f0(tpmV)} + ${f0(W)} = ${f0(tpmV + W)}. That is still ${D.tpm_after_wasted} seats: its fifth quotient is ${f0(tpmV + W)} ÷ 9 = ${f1((tpmV + W) / 9)}, below the ${f1(after.find(x => x[0] === D.H)[1])} needed. So all ${f0(W)} are used, and the transfer continues.</p>`;
+const sb = Object.entries(D.split_by);
+const ft = D.f_tie, fq = n => n.toLocaleString("en-NZ", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
+const ordS = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ({1: "st", 2: "nd", 3: "rd"}[n % 10] || "th"));
+const E6 = ordS(ft.E);
+const S5 = `<h3><span class="step">Step 5</span>Move the same share f of every split ballot's party vote</h3>
+<p>Category 2 is ballots that elected a Te Pāti Māori MP but gave their party vote to another qualifying party. The same fraction <i>f</i> of each party's split ballots moves, so no party is singled out. <i>f</i> has to be just big enough to give Te Pāti Māori its ${E6} seat, and no bigger, so that no more votes move than the overhang needs.</p>
+<h4>The test that f has to pass</h4>
+<p>Sainte-Laguë divides each party's votes by 1, 3, 5, 7, 9, 11… and the ${D.H} largest quotients win seats. A party's ${E6} seat comes from its votes ÷ ${ft.DT}. So Te Pāti Māori wins a ${E6} seat exactly when its votes ÷ ${ft.DT} is bigger than <b>the bar</b>: the ${ordS(D.H)}-largest of all the other quotients (every other party's, and Te Pāti Māori's own first ${ft.E - 1}).</p>
+<p>Both sides of the test move with <i>f</i>. Te Pāti Māori gains <i>f</i> × ${f0(S)} votes, so its quotient rises. Each other party loses <i>f</i> × its own split ballots, so their quotients, and the bar, fall a little.</p>
+${T(["Party", "Votes after step 4", "Gains or loses (× f)", "Votes with share f moved"], [[esc(TPM), ft.VTW, "+" + f0(S), `${f0(ft.VTW)} + ${f0(S)} <i>f</i>`], ...sb.map(([p, n]) => [esc(p), D.party_votes[p], "−" + f0(n), `${f0(D.party_votes[p])} − ${f0(n)} <i>f</i>`])], null, "stack")}
+<p>There are two ways to find the smallest <i>f</i> that passes the test. They give the same answer.</p>
+
+<h4>How f is found (1): by bisection</h4>
+<p>Start with the range 0% to 100%: at 0% Te Pāti Māori has ${D.bisection[0].tpm_seats < ft.E ? "too few seats" : "enough"} (it has ${D.tpm_after_wasted}), and at 100% it has ${ft.E}. Try the middle of the range: share out the seats on the adjusted votes and count Te Pāti Māori's. If it has ${ft.E}, <i>f</i> is at most the middle, so the middle becomes the new top of the range. If not, <i>f</i> is above the middle, so it becomes the new bottom. Each try halves the range.</p>
+${T(["Try", "Range", "Middle f", `TPM ÷ ${ft.DT}`, "The bar", "TPM seats"], D.bisection.map(r => [String(r.it), `${pct(r.lo, 4)} –<br>${pct(r.hi, 4)}`, `<b>${pct(r.f, 4)}</b>`, fq(r.tpm_q), `${fq(r.bar)}<br><span class="sub">${esc(r.bar_party)} ${ordS(r.bar_seat_no)}</span>`, `${r.enough ? `<b>${r.tpm_seats}</b>` : r.tpm_seats}<br><span class="sub">${r.enough ? "keep lower half" : "keep upper half"}</span>`]), null, "stack")}
+<p>After ${D.bisection.length} tries the range is under 0.0001 percentage points wide, and <i>f</i> = ${pct(f, 4)} to that precision. The code carries on to 60 tries. Bisection needs no knowledge of which quotient is the bar, and the bar does change along the way: at 50% it is ${esc(D.bisection[0].bar_party)}'s ${ordS(D.bisection[0].bar_seat_no)} seat, and near the answer it is ${esc(ft.party)}'s ${ordS(ft.k)}.</p>
+
+<h4>How f is found (2): closed form</h4>
+<p><b>Crossing points.</b> Take any quotient of another party, say party <i>p</i>'s <i>k</i>th: (<i>V<sub>p</sub></i> − <i>s<sub>p</sub></i> <i>f</i>) ÷ (2<i>k</i> − 1), where <i>V<sub>p</sub></i> is its votes and <i>s<sub>p</sub></i> its split ballots. It falls as <i>f</i> rises, while Te Pāti Māori's ${E6} quotient, (${f0(ft.VTW)} + ${f0(S)} <i>f</i>) ÷ ${ft.DT}, rises. So there is exactly one <i>f</i> where they are equal, its <b>crossing point</b>. Setting them equal and solving gives:</p>
+<div class="eq"><div><i>f<sub>p,k</sub></i> = (${ft.DT} × <i>V<sub>p</sub></i> − (2<i>k</i> − 1) × ${f0(ft.VTW)}) ÷ ((2<i>k</i> − 1) × ${f0(S)} + ${ft.DT} × <i>s<sub>p</sub></i>)</div></div>
+<p>Below its crossing point that quotient is bigger than Te Pāti Māori's; above it, smaller.</p>
+<p><b>Counting.</b> Te Pāti Māori needs ${ft.E} of the ${D.H} seats, so at most ${D.H - ft.E} of the other parties' quotients may stay above its ${E6} quotient (its own first ${ft.E - 1} always do). A quotient stays above while <i>f</i> is below its crossing point. So rank every crossing point from highest to lowest: <i>f</i> has to reach the <b>${ordS(D.crossing.rank)}</b> one. Here are the ranks around it:</p>
+${T(["Rank", "Quotient", "Divisor", "Crossing point"], D.crossing.window.map(w => { const b = w.rank === D.crossing.rank; const B = x => b ? `<b>${x}</b>` : x; return [B(String(w.rank)), B(`${esc(w.party)}'s ${ordS(w.k)} seat`), B(String(w.Dk)), B(pct(w.f, 4))]; }), null, "stack")}
+<p>The ${D.crossing.rank - 1} quotients ranked above it are the seats the other parties keep: ${Object.entries(D.crossing.kept).map(([p, n]) => `${esc(p)} ${n}`).join(", ")}. ${f0(D.crossing.above_1)} of them have crossing points above 100%, so Te Pāti Māori could not pass them even if every split ballot moved. The ${ordS(D.crossing.rank)} is ${esc(ft.party)}'s ${ordS(ft.k)} seat. Its crossing point, worked out in full:</p>
+<div class="eq">
+<div>(${f0(ft.VTW)} + ${f0(S)} <i>f</i>) ÷ ${ft.DT} = (${f0(ft.Vp)} − ${f0(ft.sp)} <i>f</i>) ÷ ${ft.Dp}</div>
+<div class="c">Multiply both sides by ${ft.DT} × ${ft.Dp}:</div>
+<div>${ft.Dp} × (${f0(ft.VTW)} + ${f0(S)} <i>f</i>) = ${ft.DT} × (${f0(ft.Vp)} − ${f0(ft.sp)} <i>f</i>)</div>
+<div>${f0(ft.Dp * ft.VTW)} + ${f0(ft.Dp * S)} <i>f</i> = ${f0(ft.DT * ft.Vp)} − ${f0(ft.DT * ft.sp)} <i>f</i></div>
+<div class="c">Gather the <i>f</i> terms on one side:</div>
+<div>(${f0(ft.Dp * S)} + ${f0(ft.DT * ft.sp)}) <i>f</i> = ${f0(ft.DT * ft.Vp)} − ${f0(ft.Dp * ft.VTW)}</div>
+<div>${f0(ft.den)} <i>f</i> = ${f0(ft.num)}</div>
+<div><b><i>f</i> = ${f0(ft.num)} ÷ ${f0(ft.den)} = ${ft.f.toFixed(6)} = ${pct(ft.f, 4)}</b></div>
+</div>
+
+<h4>Check</h4>
+<p>Both methods give <b><i>f</i> = ${pct(f, 4)}</b>. At that value, Te Pāti Māori has ${f0(ft.VTW)} + ${pct(ft.f, 4)} × ${f0(S)} = ${f1(ft.VTW + ft.f * S)} votes, and ÷ ${ft.DT} = ${fq((ft.VTW + ft.f * S) / ft.DT)}. ${esc(ft.party)} has ${f0(ft.Vp)} − ${pct(ft.f, 4)} × ${f0(ft.sp)} = ${f1(ft.Vp - ft.f * ft.sp)}, and ÷ ${ft.Dp} = ${fq((ft.Vp - ft.f * ft.sp) / ft.Dp)}. The two are equal, so Te Pāti Māori's ${E6} quotient reaches the bar and takes seat ${D.H}. With <i>f</i> any lower, ${esc(ft.party)} keeps that seat and Te Pāti Māori has only ${D.tpm_seats_just_below_f}.</p>
+<h4>What moves</h4>
+${T(["Party vote", "Split ballots", "Moved (× f)", "Stays with party"], sb.map(([p, n]) => [esc(p), n, f0(f * n), f0((1 - f) * n)]), ["Total", S, f0(f * S), f0((1 - f) * S)])}
+<p>Each split ballot now counts ${(100 * f).toFixed(1)}% for Te Pāti Māori and ${(100 * (1 - f)).toFixed(1)}% for the party its voter chose: still one vote in total.</p>`;
+const tie = D.cutoff_after.find(x => x[0] === D.H + 1);
+const ord = ordS;
+const S6 = `<h3><span class="step">Step 6</span>Share ${D.H} seats again on the adjusted votes</h3>
+${T(["Party", "Party votes", "Change", "Adjusted votes", "MMP-120", "MMP-T-120"], Q.map(p => { const ch = D.adjusted[p] - D.party_votes[p]; return [esc(p), D.party_votes[p], (ch >= 0 ? "+" : "−") + f0(Math.abs(ch)), D.adjusted[p], String(D.mmp[p]), `<b>${D.final[p]}</b>`]; }),
+  ["Total", D.qualifying_votes_before, "+" + f0(W), D.qualifying_votes_after, String(D.mmp_house), String(D.H)], "stack")}
+<p>At the cut-off, Te Pāti Māori's sixth quotient (${f1(D.adjusted[TPM])} ÷ 11) now just matches ${esc(tie[2])}'s ${ord(tie[3])} (${f1(D.adjusted[tie[2]])} ÷ ${2 * tie[3] - 1}). That tie is what <i>f</i> was solved for: Te Pāti Māori takes seat ${D.H}.</p>
+${cut(D.cutoff_after)}
+<p>Te Pāti Māori keeps all six electorates with no overhang, and the House stays at ${D.H}. Compared with MMP-120, the two overhang seats are gone and ${Q.filter(p => D.final[p] < D.mmp[p]).map(p => `${esc(p)} has ${D.mmp[p] - D.final[p]} fewer`).join(" and ")}.</p>`;
+const qset = new Set(Q.map(p => D.PV.indexOf(p)));
+let cQ = 0, cW = 0, notC = 0, inf = 0;
+for (const r of rows) { if (qset.has(r.pv)) cQ += r.n; else if (r.k === 2) cW += r.n; else if (D.PV[r.pv] === "Informal") inf += r.n; else notC += r.n; }
+const S7 = `<h3><span class="step">Step 7</span>Check that every voter still has exactly one party vote</h3>
+<p>Each ballot ends up counted once for a qualifying party, or not at all (an informal party vote, or one below the threshold that elected nobody). Nothing is created or lost:</p>
+${T(["Ballots", "Count", "Counted for"], [
+  ["Party vote for a qualifying party", cQ, "that party, or split f / 1 − f with Te Pāti Māori"],
+  ["Party vote below the threshold, Te Pāti Māori candidate", cW, "Te Pāti Māori (moved in step 4)"],
+  ["Party vote below the threshold, any other candidate", notC, "nobody, as now"],
+  ["Informal party vote", inf, "nobody, as now"]],
+  ["All ballots", cQ + cW + notC + inf, cQ + cW + notC + inf === ballots ? '<span class="ok">= every ballot in the table</span>' : "does not match"])}
+<p>Votes counted for qualifying parties go from ${f0(D.qualifying_votes_before)} to ${f0(D.qualifying_votes_after)}. The difference is exactly the ${f0(W)} wasted votes brought into the count. The ${f0(f * S)} split votes Te Pāti Māori gained are the same ${f0(f * S)} that the other five parties lost.</p>`;
+$("steps").innerHTML = S1 + S2 + S3 + S4 + S5 + S6 + S7;
+$("about").innerHTML = D.about;
+}
+</script>
+</body>
+</html>

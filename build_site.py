@@ -8,6 +8,7 @@ files where they live, so other work can carry on editing them.
   (redirect)                     -> docs/2026/index.html     (old 2026 address, sends readers to the landing page)
   overall_report.md + appendices -> docs/report/*.html       (full analysis, rendered from markdown)
   DATASETS / scripts below       -> docs/data/index.html     (data & code index, sizes read at build time)
+  vote_table_2023.json + template -> docs/2023/vote-table/  (every 2023 ballot as a table, via build_vote_table_page.py)
 
 Run:  pip install -r requirements.txt   (once; needs the `markdown` package)
       python3 build_site.py
@@ -21,8 +22,6 @@ import html
 import os
 import re
 from pathlib import Path
-
-import markdown
 
 ROOT = Path(__file__).parent
 DOCS = ROOT / "docs"
@@ -64,7 +63,7 @@ RELEASE_ONLY = [
 
 DATASETS = [
     ("Inputs", [
-        ("data/raw/2023/", "Electoral Commission 2023 results and split-vote tables (general and Māori electorates)."),
+        ("data/raw/2023/", "Electoral Commission 2023 results, and split-vote tables for every electorate and for general and Māori electorates combined."),
         ("data/raw/2026_official/", "2026 official count by electorate and nationally."),
         ("data/raw/2026_preliminary/", "2026 preliminary count by electorate and nationally (special votes not included)."),
         ("data/raw/history/", "Election results 2005–2023 used for the historical recounts and calibration."),
@@ -72,6 +71,7 @@ DATASETS = [
     ]),
     ("Worked examples", [
         ("results_2023.json", "2023 under the transfer rule (the explainer's example)."),
+        ("docs/2023/vote-table/vote-table-2023.csv", 'Every 2023 ballot as one table: electorate, party vote, candidate vote, votes, and how MMP-T at 120 seats treats each row. <a href="../2023/vote-table/">Browse it with the worked example</a>.'),
         ("results_2026.json", "2026 official result and transfer estimate (split votes estimated)."),
         ("results_2026_preliminary.json", "2026 preliminary result and transfer estimate, for comparison."),
         ("results_levelling.json", "Extra list seats needed for full proportionality, with and without the transfer."),
@@ -114,7 +114,8 @@ SCRIPTS = [
     "model.py", "model_2026.py", "model_levelling.py", "model_straight_ticket.py",
     "mc_overhang.py", "mc_analyse.py", "mc_history.py", "calibrate_history.py", "abc_history.py",
     "mc_calibrated.py", "mc_future.py", "futures_reason.py", "mc_future_walks.py", "mc_future_floor.py",
-    "measures.py", "analyse_measures.py", "mc_paradox.py", "run_all_measures.sh", "build_site.py",
+    "measures.py", "analyse_measures.py", "mc_paradox.py", "run_all_measures.sh",
+    "vote_table_2023.py", "build_vote_table_page.py", "build_site.py",
 ]
 
 
@@ -516,6 +517,7 @@ def gfm_compat(text):
 
 
 def build_reports():
+    import markdown  # only the report pages need it
     built = []
     for src, out, short in REPORTS:
         path = ROOT / src
@@ -638,4 +640,6 @@ if __name__ == "__main__":
     build_redirect("2026/index.html", "index.html")
     build_reports()
     build_data_page()
+    import build_vote_table_page
+    build_vote_table_page.main()
     (DOCS / ".nojekyll").touch()
